@@ -8250,6 +8250,48 @@ body.role-display .studio-set.studio-evote { --ns-dim: rgba(5,22,16,.62); }
 .h-evote .hv span { font: 800 12px/1.2 var(--ui, sans-serif); letter-spacing: .12em; text-transform: uppercase; }
 .h-evote .hv.lead { background: #1d4335; border-color: #1d4335; color: #fff5de; }
 
+/* ---------- (Dec 10) play-anytime's start screen: the live lobby's card (Santa, "You're in"), with the start button,
+   the rules folded under "How to play", and how many have played so far ---------- */
+body.role-player #pwrap .a-lobby .p-hello .a-pace { margin: 2px 0 0; font: 600 16px/1.35 var(--ns-ui); color: #3d3320; }
+body.role-player #pwrap .a-lobby .a-go { margin-top: 14px; }
+body.role-player #pwrap .a-lobby .a-go .a-start { margin: 0 0 6px; min-height: 58px; font: 24px/1 var(--ns-show); text-transform: uppercase; color: var(--ns-ink); background: linear-gradient(#ffe48f, var(--ns-gold) 55%, #f0a91c); border: 3px solid #fff3c4; border-radius: 16px; box-shadow: 0 0 0 3px #6b4a12, 0 6px 0 #6b4a12; filter: none; }
+body.role-player #pwrap .a-lobby .program-rules { margin: 12px 0 0; text-align: center; }
+body.role-player #pwrap .a-lobby .program-rules > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; font: 700 15px/1.3 var(--ns-ui); color: #8a1620; }
+body.role-player #pwrap .a-lobby .program-rules > summary::-webkit-details-marker { display: none; }
+body.role-player #pwrap .a-lobby .program-rules > summary::before { content: ""; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .2s ease; }
+body.role-player #pwrap .a-lobby .program-rules[open] > summary::before { transform: rotate(90deg); }
+body.role-player #pwrap .a-lobby .program-rules dl { margin: 6px 0 0; text-align: left; }
+body.role-player #pwrap .a-lobby .a-sub { margin: 10px 0 0; font: 500 13px/1.4 var(--ns-ui); color: #5a4a2c; }
+body.role-player #pwrap .a-lobby .a-sub b { color: #3d3320; }
+
+/* ---------- (Dec 10) a bigger picture while you answer on a phone (part-picture.js) ---------- */
+@media (max-width: 759px) {
+  /* a price question: the picture takes half the width beside the question (it was an 80-120 px thumbnail) */
+  body.role-player #pwrap .p-scene:not(.mv):not(.revealing) .station-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  body.role-player #pwrap .p-scene:not(.mv):not(.revealing) .pi-q { font-size: 17px; line-height: 1.25; padding: 12px 12px 13px; }
+  /* a movie question: a taller frame, so a poster isn't a strip in the middle (through the reveal too, so nothing jumps);
+     the answers a little shorter while you choose (they grow again when the reveal adds its bars) */
+  body.role-player #pwrap .p-scene.mv .pi-photo.clue-bay { aspect-ratio: 4 / 3; max-height: 38svh; }
+  body.role-player #pwrap .p-scene.mv:not(.revealing) .p-answer .answers .ans { min-height: 84px; padding: 10px 12px 11px; gap: 6px; }
+}
+/* the hint: a magnifier on the picture's corner while you answer (a tap opens it big) */
+body.role-player #pwrap .p-scene:not(.revealing) .pi-stall { cursor: zoom-in; }
+body.role-player #pwrap .p-scene:not(.revealing) .pi-stall::after {
+  content: ""; position: absolute; z-index: 5; right: 6px; bottom: 6px; width: 30px; height: 30px; border-radius: 50%; pointer-events: none;
+  background: var(--ns-gold, #ffc93c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312372a' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='5.8'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 0 0 2px #fff3c4, 0 3px 8px rgba(0,0,0,.45);
+}
+/* the picture, big */
+.zoom-view { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; box-sizing: border-box; padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)); background: rgba(3, 14, 10, .94); opacity: 0; transition: opacity .2s ease; cursor: zoom-out; }
+.zoom-view.on { opacity: 1; }
+.zoom-view figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
+.zoom-view figure > img { display: block; max-width: 100%; max-height: calc(100svh - 170px); width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 0 0 4px #d9a640, 0 20px 50px rgba(0,0,0,.6); background: #fff9ed; transform: scale(.94); transition: transform .25s cubic-bezier(.2,1,.3,1); }
+.zoom-view figure > svg { display: block; width: min(100%, calc(100svh - 170px)); height: auto; aspect-ratio: 1; border-radius: 12px; box-shadow: 0 0 0 4px #d9a640, 0 20px 50px rgba(0,0,0,.6); background: #fff9ed; transform: scale(.94); transition: transform .25s cubic-bezier(.2,1,.3,1); }
+.zoom-view.on figure > :is(img, svg) { transform: none; }
+.zoom-view figcaption { max-width: 34ch; text-align: center; text-wrap: balance; font: 700 16px/1.35 var(--ns-ui, system-ui); color: #fff3d6; }
+.zoom-view .zv-x { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid #fff3c4; background: #b3141f; color: #fff; font: 30px/1 system-ui, sans-serif; display: grid; place-items: center; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .zoom-view, .zoom-view figure > :is(img, svg) { transition: none; transform: none; } }
+
 </style>
 </head>
 <body>
@@ -10370,8 +10412,10 @@ function meMoment(kind, opt = {}) {
   if (!kind || document.hidden) return;
   $$('.me-moment').forEach(n => n.remove());
   const calm = calmMotion();
-  const words = kind === 'far' ? ['Furthest off!', "Santa's leaving you a lump of coal."]
+  // (opt.soFar: play-anytime, measured against the players so far)
+  const words = kind === 'far' ? [opt.soFar ? 'Furthest off so far!' : 'Furthest off!', "Santa's leaving you a lump of coal."]
     : kind === 'bull' ? ['Bullseye!', 'Right on the money' + (opt.bonus ? ' · +' + fmtPts(opt.bonus) + ' bonus' : '')]
+    : opt.soFar ? ['Closest so far!', "Nobody's been closer yet"]
     : ['Closest guess!', opt.bonus ? '+' + fmtPts(opt.bonus) + ' bonus' : 'Nobody was closer'];
   const art = kind === 'far'
     ? '<div class="mm-coal-drop">' + COAL_SVG + '<i class="mm-soot s1"></i><i class="mm-soot s2"></i><i class="mm-soot s3"></i></div>'
@@ -10839,13 +10883,27 @@ function asyncItems(room) {
   const key = ids.join(',');
   if (key !== asyncMemo.key) {
     const last = ids.length - 1;
-    asyncMemo = { key, items: ids.map((id, k) => Object.assign({}, ITEM_BY_ID[id], { double: k === last })) };
+    const fin = ITEMS[ITEMS.length - 1].id;
+    asyncMemo = { key, items: ids.map((id, k) => Object.assign({}, ITEM_BY_ID[id], { double: id === fin || (k === last && !!GAME.encoreFinaleDoubles) })) };
   }
   return asyncMemo.items;
 }
-// The one bank there is today: the encore's 10 first (in the pool's order), so anyone who played the meeting
-// game starts on items they haven't seen, then the live 10. The last item (the castle) doubles.
-const asyncBankIds = pool => poolOrder(pool).concat(ITEMS.map(it => it.id));
+// (Dec 10) Play-anytime is the live game at your own pace: the meeting's questions in their order, then the encore's
+// in the Encore pool's order (the host's ticks too), as a live room that votes for the encore. Both finales double
+// (asyncItems). A game keeps the list it was created with. (Before Dec 10: the encore's 10 first, then the live 15.)
+const asyncBankIds = pool => ITEMS.map(it => it.id).concat(poolList(pool));
+// Where a play-anytime game's encore starts (0: an older game, one list with no encore part).
+function asyncSplit(room) {
+  const ids = asyncItems(room).map(x => x.id);
+  return ids.length > ITEMS.length && ITEMS.every((it, k) => ids[k] === it.id) ? ITEMS.length : 0;
+}
+// A question's label on a phone: "Item 3 of 15", "Encore item 1 of 10" (or the picture quiz's). Play-anytime numbers
+// its encore part the way a live phone numbers the encore. (Outside PlayerApp, so no ASYNC: the room tells.)
+function kickOf(room, i, N, enc, movie) {
+  const sp = enc ? 0 : asyncSplit(room), e = enc || (sp > 0 && i >= sp);   // (a live room has no play-anytime list: 0)
+  const k = sp > 0 && i >= sp ? i - sp : i, n = sp > 0 ? (i >= sp ? N - sp : sp) : N;
+  return movie ? `${e ? 'Encore picture quiz' : 'Christmas picture quiz'} · ${k + 1} of ${n}` : `${e ? 'Encore item' : 'Item'} ${k + 1} of ${n}`;
+}
 // enc = true picks the encore's items, guesses and results; false (or left out) the live game's (or a play-anytime room's).
 // Live rooms in the previous edition stored positions only. Preserve their prompts, prices and
 // answer order when a display or player reconnects after a release.
@@ -11456,7 +11514,7 @@ function asyncTally(room) {
   });
   const final = {
     info: { at: store.TS, count: list.length, items: items.length, bonus: set.bonus },
-    board: list.slice(0, 10).map(e => ({ pid: e.pid, name: e.name, total: e.total, rank: e.rank })),
+    board: list.slice(0, 10).map(e => Object.assign({ pid: e.pid, name: e.name, total: e.total, rank: e.rank }, e.icon ? { icon: e.icon } : {})),
     poll: votes, players, crowd
   };
   return { results, final, list };
@@ -12189,6 +12247,35 @@ function PlayerApp(code0, asyncMeta) {
   // A play-anytime room (asyncMeta = its meta): the same screens, each player on their own clock (see ASYNC below).
   const ASYNC = !!asyncMeta;
   if (ASYNC) document.body.classList.add('async-play');
+  // (Dec 10) Tap a question's picture to see it big: on a phone the picture shares the screen with the guess pad or the
+  // answers. A tap anywhere closes it; it closes itself when the reveal starts or the question changes.
+  document.addEventListener('click', e => {
+    const ph = e.target.closest && e.target.closest('#pwrap .p-scene:not(.revealing) .pi-stall');
+    if (!ph || document.querySelector('.zoom-view')) return;
+    const scene = ph.closest('.p-scene');
+    const pic = ph.querySelector('.trivia-reel img.trivia-image.on') || ph.querySelector('img.trivia-image') || ph.querySelector('.art > img:not(.ph-bd)') || ph.querySelector('.art > svg');
+    if (!pic) return;
+    const z = document.createElement('div');
+    z.className = 'zoom-view'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'The picture, bigger');
+    z.innerHTML = '<button class="zv-x" type="button" aria-label="Close the picture">×</button><figure></figure>';
+    const fig = z.querySelector('figure');
+    fig.appendChild(pic.tagName === 'IMG' ? Object.assign(new Image(), { src: pic.currentSrc || pic.src, alt: pic.alt || '' }) : pic.cloneNode(true));
+    const q = scene && scene.querySelector('.pi-q'), qc = q && q.cloneNode(true);
+    if (qc) qc.querySelectorAll('.qb').forEach(n => n.remove());   // (the question card's hidden "?" mark)
+    if (qc && qc.textContent.trim()) { const c = document.createElement('figcaption'); c.textContent = qc.textContent.trim(); fig.appendChild(c); }
+    document.body.appendChild(z); requestAnimationFrame(() => z.classList.add('on'));
+    let mo = null, tick = 0;
+    const key = ev => { if (ev.key === 'Escape') close(); };
+    const close = () => {
+      if (!z.isConnected) return;
+      z.classList.remove('on'); setTimeout(() => z.remove(), 220);
+      if (mo) mo.disconnect(); clearInterval(tick); document.removeEventListener('keydown', key);
+    };
+    z.addEventListener('click', close); document.addEventListener('keydown', key);
+    if (scene) { mo = new MutationObserver(() => { if (scene.classList.contains('revealing')) close(); }); mo.observe(scene, { attributes: true, attributeFilter: ['class'] }); }
+    tick = setInterval(() => { if (!scene || !scene.isConnected) close(); }, 400);
+    z.querySelector('.zv-x').focus({ preventScroll: true });
+  });
   const app = $('#app');
   const clean = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
   // Demo mode keeps one identity per tab (so you can rehearse with several tabs);
@@ -12557,7 +12644,7 @@ function PlayerApp(code0, asyncMeta) {
       const dots = items.map((x, k) => `<i class="${k === i ? 'now' : k < i || R[k] ? 'done' : ''}${x.double ? ' dbl' : ''}${isMovie(x) ? ' mv' : ''}"></i>`).join('');
       const el = mk('p-scene station-round' + (enc ? ' enc' : '') + (N > 12 ? ' many' : '') + (ASYNC ? ' async' : ''), `
         <div class="pi-left station-stage">
-          <div class="pi-top"><span class="kick">${enc ? 'Encore item' : 'Item'} ${i + 1} of ${N}</span><span class="pi-dots" aria-hidden="true">${dots}</span></div>
+          <div class="pi-top"><span class="kick">${kickOf(room, i, N, enc)}</span><span class="pi-dots" aria-hidden="true">${dots}</span></div>
           <div class="pi-stall">${BART.awning(374, 46, 11)}<div class="pi-photo${it.photoFit === 'poster' ? ' tall' : ''}">${it.double ? '<span class="sticker">Double points</span>' : ''}<div class="art">${artHTML(it)}</div></div></div>
           <h2 class="pi-reveal-name">${esc(it.name)}</h2>
           <p class="pi-q" id="piq" role="heading" aria-level="2"><span class="qb" aria-hidden="true">?</span><span>${esc(it.question)}</span></p>
@@ -12821,6 +12908,18 @@ function PlayerApp(code0, asyncMeta) {
         const txt = full.length <= 9 || (other > 0 && sh === fmtShort(other) && Math.abs(v - other) >= .005) ? full : sh;
         return `<span class="v${txt.length > 9 ? ' long' : ''}">${txt}</span>`;
       }
+      async function soFarMoment(g, p) {
+        try {
+          const t0 = Date.now(), path = abase() + '/guesses/' + i, LIM = 120;
+          const all = store.query ? await store.query(path, 'orderBy="$key"&limitToFirst=' + LIM) : await store.get(path);
+          if (!after.isConnected || Date.now() - t0 > 2500 || document.hidden) return;
+          const off = v => Math.abs(Math.log(v / p)), mine = off(g), others = [];
+          ents(all).forEach(([q, x]) => { const v = x && x.v; if (q !== pid && v > 0) others.push(off(v)); });
+          const kind = !others.length ? null : mine <= Math.min(...others) + 1e-9 ? 'close'
+            : others.length >= 2 && mine > 0 && mine >= Math.max(...others) - 1e-9 ? 'far' : null;
+          if (kind) { meMoment(kind, { soFar: true }); if (kind === 'far') buzz([90, 60, 160]); else buzz([30, 50, 90]); }
+        } catch (e) { console.warn('[so far]', e); }
+      }
       // Your guess against the price, the number line (you and the crowd's guess), your points, who was closest, then
       // the seller's note. (The big screen keeps the full Top guesses callouts.)
       function showResult(res, instant) {
@@ -12862,7 +12961,7 @@ function PlayerApp(code0, asyncMeta) {
         // (Dec 2026) Less to read: how far off you were, where your guess sat on the line, your points and your total.
         after.innerHTML = `<section class="panel pi-res pr2">
             <div class="pi-verdict">${verdictHTML(g, p)}</div>
-            ${!ASYNC && res.n && g ? `<div class="meter m2" aria-hidden="true"><div class="trk"></div><span class="mid"></span><span class="mpin${edge(g)}" data-x="${xOf(g)}"><b>You · ${esc(fmtShort(g))}</b><i></i><u></u></span><div class="ends"><span>Too low</span><span>The price</span><span>Too high</span></div></div>` : ''}
+            ${res.n && g ? `<div class="meter m2" aria-hidden="true"><div class="trk"></div><span class="mid"></span><span class="mpin${edge(g)}" data-x="${xOf(g)}"><b>You · ${esc(fmtShort(g))}</b><i></i><u></u></span><div class="ends"><span>Too low</span><span>The price</span><span>Too high</span></div></div>` : ''}
             <div class="pi-gain${gain ? '' : ' zero'}">+<span class="gv">${fmtPts(instant ? gain : 0)}</span><small> pts</small></div>
             ${chips.length ? `<div class="chips2">${chips.join('')}</div>` : ''}
             ${res.mult > 1 ? `<div class="dbl2">Double points on the ${enc ? 'encore ' : ''}finale</div>` : ''}
@@ -12875,8 +12974,11 @@ function PlayerApp(code0, asyncMeta) {
         resultCard.classList.toggle('is-bull', !!(res.bull && res.bull[pid]));
         resultCard.classList.toggle('is-close', !!(res.closest && res.closest[pid]));
         // (Dec 10) This player's own moment, on this phone only: the closest guess (or a bullseye), or the furthest off.
-        const mo = !instant && !ASYNC ? momentOf(res, pid) : null;
+        // Play-anytime: a bullseye at once; the closest or the furthest off among the players so far after one small
+        // read of their guesses (soFarMoment).
+        const mo = instant ? null : ASYNC ? (s && res.bull && res.bull[pid] ? 'bull' : null) : momentOf(res, pid);
         if (mo) later(120, () => meMoment(mo, { bonus: s ? s.b : 0 }));
+        else if (ASYNC && !instant && s && s.g > 0) soFarMoment(s.g, p);
         Effects.announce('The price is ' + fmtMoney(p) + '. You earned ' + fmtPts(gain) + ' points.');
         if (!instant && s && s.b && !(res.bull && res.bull[pid])) Effects.sparkle($('.pi-gain', after), 12);
         const pins = $$('.meter .mpin, .meter .mavg', after);
@@ -12886,7 +12988,7 @@ function PlayerApp(code0, asyncMeta) {
         } else {
           requestAnimationFrame(() => requestAnimationFrame(() => pins.forEach(n => { n.style.left = n.dataset.x; })));
           countUp($('.gv', after), 0, gain, 1100);
-          if (s && res.bull && res.bull[pid]) { if (ASYNC) confetti(1200, 44); buzz([40, 60, 40, 60, 120]); if (ASYNC) Sfx.fanfare(); }
+          if (s && res.bull && res.bull[pid]) { buzz([40, 60, 40, 60, 120]); if (ASYNC) Sfx.fanfare(); }   // (the moment brings the confetti)
           else if (s && s.b) buzz([30, 50, 90]);
           else if (mo === 'far') buzz([90, 60, 160]);
           else if (ASYNC && gain > 0) Sfx.chime();
@@ -12950,7 +13052,7 @@ function PlayerApp(code0, asyncMeta) {
       const dots = items.map((x, k) => `<i class="${k === i ? 'now' : k < i || R[k] ? 'done' : ''}${x.double ? ' dbl' : ''}${isMovie(x) ? ' mv' : ''}"></i>`).join('');
       const el = mk('p-scene mv station-round' + (enc ? ' enc' : '') + (N > 12 ? ' many' : '') + (ASYNC ? ' async' : ''), `
         <div class="pi-left station-stage">
-          <div class="pi-top"><span class="kick">${MVI.ticket}${enc ? 'Encore picture quiz' : 'Christmas picture quiz'} · ${i + 1} of ${N}</span><span class="pi-dots" aria-hidden="true">${dots}</span></div>
+          <div class="pi-top"><span class="kick">${MVI.ticket}${kickOf(room, i, N, enc, true)}</span><span class="pi-dots" aria-hidden="true">${dots}</span></div>
           <div class="pi-stall"><div class="pi-photo clue-bay">${theaterFrame()}${it.double ? '<span class="sticker">Double points</span>' : ''}${clueHTML(it, st0.shownAt)}</div></div>
           <p class="pi-q" id="piq" role="heading" aria-level="2"><span class="qb" aria-hidden="true">?</span><span>${esc(it.question)}</span></p>
         </div>
@@ -13423,7 +13525,8 @@ function PlayerApp(code0, asyncMeta) {
     }
     A.prog = P; A.pend = Object.assign({}, local.pend || {});
     if (local.fun && typeof local.fun === 'object') A.fun = local.fun;
-    room.players = { [id]: { name: p.name, poll: p.poll } };
+    room.players = { [id]: p.icon ? { name: p.name, poll: p.poll, icon: p.icon } : { name: p.name, poll: p.poll } };
+    stopIconWatch();
     rebuildResults();
     saveProg();
     if (Object.keys(A.pend).length) flushWrites();
@@ -13601,7 +13704,7 @@ function PlayerApp(code0, asyncMeta) {
   function asyncNextHTML(i, N) {
     const last = i >= N - 1, shut = shutLabel();
     if (shut) return `<div class="a-next">${shut.note}<button class="btn big block" type="button" data-anext>${shut.label}</button></div>`;
-    return `<div class="a-next"><button class="btn big block" type="button" data-anext>${last ? (funOn() ? 'See your score' : 'See how you did') : `Next question (${i + 2} of ${N})`}</button>${last || i > 0 ? '' : `<p class="p-small">${A.set.secs ? 'Each clock starts when you tap. ' : ''}You can stop after any question and come back with the same link.</p>`}</div>`;
+    return `<div class="a-next"><button class="btn big block" type="button" data-anext>${last ? (funOn() ? 'See your score' : 'See how you did') : asyncSplit(room) === i + 1 ? `On to the encore · ${N - i - 1} more` : `Next question (${i + 2} of ${N})`}</button>${last || i > 0 ? '' : `<p class="p-small">${A.set.secs ? 'Each clock starts when you tap. ' : ''}You can stop after any question and come back with the same link.</p>`}</div>`;
   }
   // The game closed (or reached its close time) while you were on a result: Next leads there instead.
   function shutLabel() {
@@ -13615,7 +13718,7 @@ function PlayerApp(code0, asyncMeta) {
     const btns = $$('#pmain [data-anext]'); if (!btns.length) return;
     A.marked = sig;
     const i = room.state.index, last = i >= A.n - 1;
-    const plain = last ? (funOn() ? 'See your score' : 'See how you did') : `Next question (${i + 2} of ${A.n})`;
+    const plain = last ? (funOn() ? 'See your score' : 'See how you did') : asyncSplit(room) === i + 1 ? `On to the encore · ${A.n - i - 1} more` : `Next question (${i + 2} of ${A.n})`;
     btns.forEach(b => { b.textContent = shut ? shut.label : plain; });
     const box = btns[0].closest('.a-next'), old = box && $('.a-shut', box);
     if (old) old.remove();
@@ -13697,7 +13800,7 @@ function PlayerApp(code0, asyncMeta) {
       let rk = 0, lastV = null; fin.forEach((e, k) => { if (e.total !== lastV) { rk = k + 1; lastV = e.total; } e.rank = rk; });
       const me = fin.find(e => e.pid === pid), mp = T.final.players[pid];
       A.live = { info: { live: true, count: fin.length, items: A.n, bonus: T.final.info.bonus, playing: T.list.length - fin.length, at: clockNow() },
-        board: fin.slice(0, 10).map(e => ({ pid: e.pid, name: e.name, total: e.total, rank: e.rank })), poll: T.final.poll, crowd: T.final.crowd };
+        board: fin.slice(0, 10).map(e => Object.assign({ pid: e.pid, name: e.name, total: e.total, rank: e.rank }, e.icon ? { icon: e.icon } : {})), poll: T.final.poll, crowd: T.final.crowd };
       A.liveMine = me && mp ? { rank: me.rank, total: me.total, bonus: mp.bonus, closest: mp.closest } : null;
       rebuildResults();
       if (openEnded() && A.prog.done && !funOn()) { A.screenN++; asyncRoute(); }
@@ -13838,21 +13941,48 @@ function PlayerApp(code0, asyncMeta) {
   function showAsyncJoin(err) {
     if (cur && cur.destroy) cur.destroy();
     clearLater(); screen = ''; cur = null;
-    const savedName = KV.get('tpib:name') || '', m = A.meta || {};
+    const savedName = KV.get('tpib:name') || '';
+    let savedIcon = KV.get('tpib:icon') || ''; if (!JOIN_ICONS.includes(savedIcon)) savedIcon = '';
+    // (Dec 10) The live join page: your name and your icon (one each in this game, greyed out once somebody has it),
+    // no room code (the link carries it) and nothing else to read.
     app.innerHTML = `<div class="p-wrap arrival-wrap station-entrance"><main class="p-join arrival-sheet entry-station">
       <div class="entry-scene"><div class="logo">${LOCKUP_BIG()}</div><div class="admission-portrait" aria-hidden="true"></div></div>
       <div class="arrival-fields entry-counter"><h1>Take your place</h1>
-      <p class="lede">Play ${A.n} questions at your own pace. ${m.closeAt ? `Results drop ${esc(fmtDrop(m.closeAt))}.` : 'Your standing appears when you finish.'}</p>
-      <form class="panel p-card p-stack" id="ajf" novalidate>
-        <div class="field"><label for="ajn">Your name</label><input id="ajn" class="input" maxlength="18" autocomplete="nickname" placeholder="First name + last initial" value="${esc(savedName)}"></div>
+      <form class="panel p-card p-stack code-known" id="ajf" novalidate>
+        <div class="field jn-field"><label for="ajn">Your name</label><input id="ajn" class="input" maxlength="18" autocomplete="nickname" placeholder="First name + last initial" value="${esc(savedName)}"></div>
+        ${GAME.joinIcons !== false ? `<fieldset class="field entry-icons pick-open"><legend id="jil">Pick your icon</legend><div class="icon-pick" role="group" aria-labelledby="jil">${JOIN_ICONS.map(k => `<button type="button" data-icon="${k}" aria-pressed="${k === savedIcon}" aria-label="${JOIN_LABEL[k]}" title="${JOIN_LABEL[k]}">${BART.ICON[k]}</button>`).join('')}</div></fieldset>` : ''}
         <p class="p-err" id="jerr" role="alert">${esc(err || '')}</p>
-        <button class="btn block big" type="submit" id="jb">Let's play</button>
+        <button class="btn block big" type="submit" id="jb">Join the game</button>
       </form>
-      <p class="p-small">This browser saves your place. Come back with the same link.</p>
     </div></main></div>`;
     Effects.enter($('.p-join', app), 'join');
     const jn = $('#ajn'); jn.focus();
-    $('#ajf').addEventListener('submit', e => { e.preventDefault(); asyncJoin(jn.value); });
+    // icons somebody in this game already has are greyed out, live (as on the live join page)
+    const paintIcons = () => {
+      $$('.icon-pick button[data-icon]', app).forEach(b => {
+        const k = b.dataset.icon, who = iconTaken[k];
+        b.disabled = !!who; b.classList.toggle('taken', !!who);
+        b.setAttribute('aria-label', JOIN_LABEL[k] + (who ? ', taken by ' + who : ''));
+        b.title = JOIN_LABEL[k] + (who ? ' · taken by ' + who : '');
+        if (who && savedIcon === k) {
+          savedIcon = ''; b.setAttribute('aria-pressed', 'false');
+          const er = $('#jerr'); if (er) er.textContent = `${who} just took the ${JOIN_LABEL[k].toLowerCase()}. Pick another icon.`;
+        }
+      });
+    };
+    stopIconWatch(); iconTaken = {};
+    if (GAME.joinIcons !== false) iconUnsub = store.on(abase() + '/players', pl => {
+      iconTaken = {};
+      for (const [, p] of ents(pl)) if (p && p.name && JOIN_ICONS.includes(p.icon)) iconTaken[p.icon] = p.name;
+      paintIcons();
+    });
+    $$('.icon-pick button', app).forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      savedIcon = b.dataset.icon;
+      $$('.icon-pick button', app).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const er = $('#jerr'); if (er && /icon/.test(er.textContent)) er.textContent = '';
+    }));
+    $('#ajf').addEventListener('submit', e => { e.preventDefault(); A.joinIcon = GAME.joinIcons !== false ? savedIcon : ''; asyncJoin(jn.value); });
   }
   const cleanName = n => Array.from(String(n || '').replace(/\s+/g, ' ').trim()).slice(0, 18).join('').trim();
   async function asyncJoin(name, fresh) {
@@ -13860,6 +13990,8 @@ function PlayerApp(code0, asyncMeta) {
     const fail = m => { if (errEl) errEl.textContent = m; if (btn) { btn.disabled = false; btn.textContent = label0; } };
     name = cleanName(name);
     if (!name) return fail('Add your name so we know who to cheer for.');
+    const icon = JOIN_ICONS.includes(A.joinIcon) ? A.joinIcon : '';
+    if (GAME.joinIcons !== false && !icon && JOIN_ICONS.some(k => !iconTaken[k])) return fail('Pick an icon so everyone can spot you on the podium.');
     if (btn) { btn.disabled = true; btn.textContent = 'Joining…'; }
     try {
       const players = await getWithin(abase() + '/players');
@@ -13869,12 +14001,23 @@ function PlayerApp(code0, asyncMeta) {
       if (same && !fresh) return sameName(same, name);
       if (same) return fail(`There's a ${same[1].name} in this game too. Try another initial?`);
       const id = rid();
-      let ok = await store.set(abase() + '/players/' + id, { name, joined: store.TS, at: store.TS });
-      if (!ok && await sdkInstead()) ok = await store.set(abase() + '/players/' + id, { name, joined: store.TS, at: store.TS });
+      // (Dec 10) the icon is one player's, first come first served, as in the live game (a claim left by nobody in the
+      // game is free again)
+      if (icon) {
+        const other = all.find(([, p]) => p.icon === icon);
+        if (other) { iconTaken[icon] = other[1].name; return fail(`${other[1].name} already has the ${JOIN_LABEL[icon].toLowerCase()}. Pick another icon.`); }
+        const here = new Set(all.map(([k]) => k));
+        const got = await store.claim(abase() + '/icons/' + icon, id, h => !here.has(h.id) && store.serverNow() - (h.at || 0) > 30000);
+        if (!got) { iconTaken[icon] = iconTaken[icon] || 'Someone'; return fail(`Someone just took the ${JOIN_LABEL[icon].toLowerCase()}. Pick another icon.`); }
+      }
+      const rec = { name, joined: store.TS, at: store.TS }; if (icon) rec.icon = icon;
+      let ok = await store.set(abase() + '/players/' + id, rec);
+      if (!ok && await sdkInstead()) ok = await store.set(abase() + '/players/' + id, rec);
       if (!ok) return fail("Couldn't join. Check your connection and try again.");
-      KV.set('tpib:name', name);
+      KV.set('tpib:name', name); KV.set('tpib:icon', icon);
+      stopIconWatch();
       pid = id; saveId(code, id);
-      A.prog = blankProg(); A.pend = {}; room.players = { [id]: { name } };
+      A.prog = blankProg(); A.pend = {}; room.players = { [id]: icon ? { name, icon } : { name } };
       saveProg(); asyncRoute();   // (with guesses carried from playing for fun, adoptFun counts them now)
     } catch (e) { console.error(e); fail(e && e.timeout ? "Couldn't reach the game. Check your connection and try again." : 'Something went wrong joining. Check your connection and try again.'); }
   }
@@ -13910,12 +14053,14 @@ function PlayerApp(code0, asyncMeta) {
 
   BUILD.aintro = (st, me) => {
     const n = A.joinedCount, secs = A.set.secs, m = A.meta || {};
-    const el = mk('p-stack player-program station-lobby anytime-program', `<div class="p-hello ink-welcome program-intro">
-      ${admission(me.name, `All ${A.n} questions play here, at your own pace.`)}
-      <div class="solo-console"><button class="btn big block a-start" type="button" data-anext>Start question 1</button><details class="program-rules"><summary>How to play</summary>
+    // (Dec 10) The live lobby's card, Santa and "You're in", with the start button; no room code (the link carries
+    // it). The rules stay folded under "How to play": nobody is there to explain them out loud.
+    const el = mk('p-stack p-lobby a-lobby', `<div class="panel p-card p-hello"><div class="p-santa" aria-hidden="true"></div><h2 class="p-h">You're in, ${esc(me.name)}!</h2>
+      <p class="p-p a-pace">All ${A.n} questions, at your own pace.</p>
+      <div class="a-go"><button class="btn big block a-start" type="button" data-anext>Start question 1</button><details class="program-rules"><summary>How to play</summary>
         <dl><div><dt>${A.items.filter(x => !isMovie(x)).length} price questions</dt><dd>Type a price and lock it in. Earn up to 1,000 points for accuracy${A.set.bonus ? ` and ${fmtPts(GAME.closestBonus)} for the closest guess${m.closeAt ? ' when the game closes' : ''}` : ''}.</dd></div>
         ${A.items.some(isMovie) ? `<div><dt>${A.items.filter(isMovie).length} movie questions</dt><dd>Choose one of four answers and lock it in for ${fmtPts(GAME.moviePoints)} points if correct.</dd></div>` : ''}
-        <div><dt>The finale</dt><dd>The last question is worth double. ${secs ? `Each question gives you ${secs} seconds. ` : ''}You can pause between questions.</dd></div></dl>
+        <div><dt>${asyncSplit(room) ? 'The finales' : 'The finale'}</dt><dd>${asyncSplit(room) ? `Question ${asyncSplit(room)}, the meeting game's last, and the encore's last are worth double.` : 'The last question is worth double.'} ${secs ? `Each question gives you ${secs} seconds. ` : ''}You can pause between questions.</dd></div></dl>
         </details><p class="p-small a-sub">${n ? `${n} ${n === 1 ? 'person has' : 'people have'} played so far · ` : ''}${waitLine()}</p></div></div>
       ${pollCard(me, 'The holiday ballot', resultsNote())}`);
     wirePoll(el); wireAsyncNext(el);
@@ -14056,7 +14201,7 @@ function PlayerApp(code0, asyncMeta) {
     const seenKey = 'tpib:aseen' + (live ? 'live:' : ':') + code + ':' + (pid || 'new'), fresh = A.replay || !KV.get(seenKey);
     A.replay = false;
     const me2 = Object.assign({}, me, { poll: typeof me.poll === 'number' ? me.poll : -1 });   // (no "last call" card on the podium)
-    const meE = mine ? { pid, name: me.name, total: mine.total, rank: mine.rank } : null;
+    const meE = mine ? { pid, name: me.name, total: mine.total, rank: mine.rank, icon: iconOf(me) } : null;
     const sub = live ? `${count} finished${I.playing ? ` · ${I.playing} still playing` : ''}` : `${count} ${count === 1 ? 'player' : 'players'} · ${A.n} questions`;
     const pod = podiumScreen({ at: fresh ? clockNow() + 2400 : 0 }, me2, F.board, live ? 'Standings so far' : 'Final results', sub, false, { me: meE, of: count, live, sfx: true });
     const played = playedCount(P), partial = !live && !!pid && mine && !P.done;
@@ -15116,7 +15261,7 @@ function HostApp(code) {
     app.querySelector('.director-entrance').classList.add('setup-mode');
     box.innerHTML = `<h2 tabindex="-1" class="hs-t">New Play-Anytime Game</h2>
       <p class="hs-lede">Everyone plays all ${n} questions whenever they like. You share one link and keep an eye on who's played.</p>
-      <div class="set-row"><div class="sl">Questions<small>The encore's ${ENCORE_ITEMS.length} first (in the Encore pool's order), so anyone who played the meeting game starts on new ones, then the meeting's ${N_ITEMS}. Prices are copied from the Question book now, and can be fixed in the game's console later.</small></div><span class="chip green hs-bank">${ICON.check} Encore ${ENCORE_ITEMS.length} + Live ${N_ITEMS} · ${n} questions</span></div>
+      <div class="set-row"><div class="sl">Questions<small>The meeting's ${N_ITEMS} in their order, then the encore's ${ENCORE_ITEMS.length} (in the Encore pool's order), as a live game that plays the encore; both finales are worth double. Prices are copied from the Question book now, and can be fixed in the game's console later.</small></div><span class="chip green hs-bank">${ICON.check} Main ${N_ITEMS} + Encore ${ENCORE_ITEMS.length} · ${n} questions</span></div>
       <div class="set-row"><div class="sl">Guess clock<small>Each item's own clock starts when the player opens it, so guesses stay gut guesses</small></div><div class="seg" role="group" aria-label="Guess clock" id="hsclock">${GAME.asyncClockChoices.map(v => `<button type="button" data-secs="${v}" class="${v === aSecs ? 'on' : ''}" aria-pressed="${v === aSecs}">${v ? v + 's' : 'No timer'}</button>`).join('')}</div></div>
       <div class="set-row"><div class="sl">Close time <span class="faint">(optional)</span><small>Leave it empty and everyone sees the standings so far the moment they finish. Set one and the results drop then (“Results drop Friday at 3 PM”, in each player's own time zone). You can set or change it later.</small></div><div class="hs-close"><input type="datetime-local" id="hsat" class="hs-dt" aria-label="Close time, Eastern"><span class="faint">Eastern</span></div></div>
       <div class="h-actions"><button class="btn mint big block" type="button" id="hscreate">Create the game</button><div class="sub"><span class="hint">You'll get the link and QR code next.</span><button class="btn soft small" type="button" id="hscancel">Cancel</button></div></div>`;
