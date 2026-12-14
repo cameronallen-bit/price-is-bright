@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mom’s Birthday • The Price Is Bright: After Dark</title>
+<meta name="description" content="The Allen family birthday special. Happy birthday, Mom!">
+<meta name="theme-color" content="#0c3d42">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Price Is Bright: After Dark">
+<meta property="og:title" content="The Price Is Bright: After Dark">
+<meta property="og:description" content="The Allen family birthday special.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Price Is Bright: After Dark">
+<meta name="twitter:description" content="The Allen family birthday special.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="style" fetchpriority="high" href="show/stage-16362b641e.css">
+<link rel="preload" as="script" fetchpriority="high" href="show/game-bfb4a9ab60.js">
+<style>
+body{margin:0}#curtain{display:grid;position:fixed;inset:0;z-index:50;box-sizing:border-box;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(ellipse at center,#571f65,#1c0c2d 80%);color:#fff4dd;font:600 15px/1.4 system-ui,sans-serif}
+#curtain strong{font:italic 700 clamp(29px,4vw,46px)/1.1 Georgia,serif;color:#ffdf9d}
+#curtain small{font:inherit;color:inherit}#curtain small::after{content:"";display:block;margin:18px auto 0;width:60px;height:3px;background:#f6ce80;animation:wait-pulse 1s alternate infinite}
+#curtain button{padding:13px 23px;border:0;border-radius:2rem;background:#ffdf9d;font:inherit;color:#431549}
+@keyframes wait-pulse{to{opacity:.35;transform:scaleX(.5)}}@media(prefers-reduced-motion:reduce){#curtain small::after{animation:none}}
+</style>
+<script>
+window.__gameError=function(reason){
+ const error=()=>{const el=document.getElementById('curtain'); if(!el)return;
+ el.innerHTML='<strong>Couldn’t load the show</strong><span>Check your connection and try again.</span><span style="max-width:22em;font-size:13px">Hosting the game? Make sure the show folder is next to index.html.</span><button type="button">Reload</button>';
+ el.querySelector('button').onclick=()=>location.reload()};
+ if(document.body)error();else document.addEventListener('DOMContentLoaded',error,{once:true});
+};
+window.__stylesReady=new Promise(resolve=>window.__styled=resolve);
+setTimeout(()=>{if(document.getElementById('curtain'))window.__gameError()},20000);
+(()=>{
+ const params=new URLSearchParams(location.search),role=(params.get('role')||'').toLowerCase(),room=(params.get('room')||'').toUpperCase();
+ const player=!['host','screen','display'].includes(role);
+ function link(rel,href,as){
+   const tag=document.createElement('link');tag.rel=rel;tag.href=href;if(as)tag.as=as;if(href.includes('gstatic.com/'))tag.fetchPriority='low';document.head.appendChild(tag)
+ }
+ if(!player)link('preload',role==='host'?'show/host-dc3bc75ff2.js':'show/screen-4fd477944a.js','script');
+ if(location.protocol==='file:'||(!role&&!room))return;
+ link('preconnect','https://price-is-fright-default-rtdb.firebaseio.com');
+ link('preconnect','https://www.gstatic.com');
+ if(player&&/^[A-Z]{4}$/.test(room)&&params.get('live')!=='1'){
+  if(window.fetch)window.__roomProbe=fetch('https://price-is-fright-default-rtdb.firebaseio.com/priceIsBright/allenBirthday2026v2/rooms/'+room+'/meta.json',{cache:'no-store'}).then(r=>r.ok?r.json().then(v=>({v})):undefined,()=>undefined).catch(()=>undefined)
+ }else{
+  for(const name of ['app','database'])link('preload','https://www.gstatic.com/firebasejs/12.19.0/firebase-'+name+'-compat.js','script')
+ }
+})();
+</script>
+<link rel="stylesheet" href="show/stage-16362b641e.css" media="print" onload="this.onload=null;this.media='all';window.__styled()" onerror="window.__gameError()">
+<script defer src="show/game-bfb4a9ab60.js" onerror="window.__gameError()"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="snow s1"></div><div class="snow s2"></div><div class="snow s3"></div></div>
+<div id="app" class="app"><div id="curtain" class="paper-loading" role="status"><strong>The Price Is Bright: After Dark</strong><small>Loading the family show…</small></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:relative;z-index:2;padding:24px;background:white;color:#34173e;font-family:sans-serif">This game needs JavaScript turned on.</p></noscript>
+</body>
+</html>
