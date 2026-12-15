@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#122f38"><meta name="robots" content="noindex,nofollow">
 <title>NYC to North Charleston • Saturday, December 19</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#16333b;background:#fcfbf7;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ink:#122f38;--muted:#526768;--rule:#dce2db;--green:#00775e;--orange:#ee683b}
 button,input,select,a{font:inherit;color:inherit}button,a,select{cursor:pointer;touch-action:manipulation}button{background:none;border:0;padding:0}a{color:#006453;text-underline-offset:3px}a:hover{color:#b94219}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ec8e34;outline-offset:2px}
@@ -17,13 +19,58 @@ main{display:grid;grid-template-columns:clamp(430px,35vw,540px) 1fr;grid-templat
 .book{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b7c8c1 transparent;overscroll-behavior:contain}.tabs{position:sticky;top:0;z-index:3;padding:0 22px;justify-content:space-between;gap:3px;border-bottom:1px solid var(--rule);background:#fcfbf7}.tabs button{padding:12px 3px 10px;font-size:14px;color:#526668;font-weight:600;border-bottom:3px solid transparent}.tabs [aria-pressed=true]{color:#006d56;border-color:#00775e}.tabs button:hover{color:var(--green)}#body{padding:18px 24px 50px}.note{border-left:3px solid #ec8650;background:#fff2e1;padding:12px 14px;margin:0 0 15px;border-radius:0 10px 10px 0}.note b{font-size:14px;display:block;margin-bottom:4px;color:#733b20}.note p{font-size:13.5px;color:#674833}.note a{font-weight:600}.row{justify-content:space-between}.links{gap:8px 15px;flex-wrap:wrap}.links a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:640}.links .ico{width:14px;height:14px}
 .item{position:relative;align-items:flex-start;padding:14px 0;gap:12px;border-bottom:1px solid var(--rule)}.item .copy{min-width:0;flex:1}.item p{margin:6px 0;font-size:13.5px}.item h3{margin:3px 0}.item .type{font-size:10px}.item .row{gap:4px;flex-wrap:wrap}.openPin{font-weight:680;text-align:left;line-height:1.26}.openPin:hover{text-decoration:underline}.num{width:30px;height:30px;flex:0 0 30px;color:white;background:var(--green);border-radius:50%;font-weight:650;font-size:14px;display:grid;place-items:center}.num.swap{color:#244853;background:#e6ebe9}.num.gate{background:#ffebdc;color:#b44719}.num.gate .ico{width:18px}.item .time{color:#00604e;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}.add{padding:4px 9px;background:white;border:1px solid #ccd7d2;border-radius:20px;font-size:12px;font-weight:600}.add.on{background:#e6f5ea;color:#04604a}.item .add{margin-top:8px}.item.selected{background:#eef4ed;box-shadow:0 0 0 6px #eef4ed;border-radius:4px}.foot{font-size:12px;color:#586e70;margin:16px 0 4px}.lead{margin:8px 0 12px}.toll{align-items:start;justify-content:space-between;border-bottom:1px solid var(--rule);padding:10px 0;font-size:14px}.toll b{white-space:nowrap}.group{margin:16px 0}.group h3,.group p{margin:7px 0}.group p{font-size:13.5px}.group .links{margin-top:9px}.group+.group{padding-top:14px;border-top:1px solid var(--rule)}
 /* The atlas and all of its linework are embedded in this file. */
-#atlas{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;overflow:hidden;background:#c5e1e4;box-shadow:inset 1px 0 #aabfb9}#canvas{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}#canvas:active{cursor:grabbing}#paint,#marks,#tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tiles img{position:absolute;opacity:0;transition:opacity .3s;filter:saturate(.7)}#marks button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;text-align:left;z-index:2}#marks button:hover,#marks button:focus-visible,#marks .hot{z-index:6}#marks .num{box-shadow:0 1px 4px #1235,0 0 0 2px white;width:25px;height:25px;font-size:13px;background:#00745e}#marks button:before{content:'';position:absolute;inset:-5px}#marks .gate{background:#e55d29;color:white;width:19px;height:19px;border-radius:5px;transform:rotate(45deg)}#marks .swap{background:#fcfbf5;color:#526768;border:1px solid #8ca69c;width:19px;height:19px}#marks .gate i{transform:rotate(-45deg);font-style:normal}#marks .end{width:22px;height:22px;border-radius:50%;border:5px solid #143845;background:white;box-shadow:0 0 0 2px white,0 2px 6px #17364444}#marks .hot .num,#marks button:hover .num{outline:5px solid #f6a5608c}#marks .caption{position:absolute;font-size:12px;font-weight:680;line-height:1.15;white-space:nowrap;top:50%;transform:translateY(-50%);left:calc(100% + 7px);color:#143e39;text-shadow:0 0 3px white,1px 1px 1px #fff,-1px -1px 1px white,2px 0 2px #fff,-2px 0 2px white,0 -2px 2px white,0 2px 2px white}#marks .west{left:auto;right:calc(100% + 7px)}#marks .caption.lift{top:calc(50% - 30px)}#marks .flag{background:#122f38;color:white;letter-spacing:-.3px;padding:7px 10px;font-size:14px;border-radius:6px;text-shadow:none;box-shadow:0 2px 5px #1232}
+#atlas{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;overflow:hidden;background:#c5e1e4;box-shadow:inset 1px 0 #aabfb9}#canvas{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}#canvas:active{cursor:grabbing}#paint,:is(#marks,#realMarks),#tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tiles img{position:absolute;opacity:0;transition:opacity .3s;filter:saturate(.7)}:is(#marks,#realMarks) button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;text-align:left;z-index:2}:is(#marks,#realMarks) button:hover,:is(#marks,#realMarks) button:focus-visible,:is(#marks,#realMarks) .hot{z-index:6}:is(#marks,#realMarks) .num{box-shadow:0 1px 4px #1235,0 0 0 2px white;width:25px;height:25px;font-size:13px;background:#00745e}:is(#marks,#realMarks) button:before{content:'';position:absolute;inset:-5px}:is(#marks,#realMarks) .gate{background:#e55d29;color:white;width:19px;height:19px;border-radius:5px;transform:rotate(45deg)}:is(#marks,#realMarks) .swap{background:#fcfbf5;color:#526768;border:1px solid #8ca69c;width:19px;height:19px}:is(#marks,#realMarks) .gate i{transform:rotate(-45deg);font-style:normal}:is(#marks,#realMarks) .end{width:22px;height:22px;border-radius:50%;border:5px solid #143845;background:white;box-shadow:0 0 0 2px white,0 2px 6px #17364444}:is(#marks,#realMarks) .hot .num,:is(#marks,#realMarks) button:hover .num{outline:5px solid #f6a5608c}:is(#marks,#realMarks) .caption{position:absolute;font-size:12px;font-weight:680;line-height:1.15;white-space:nowrap;top:50%;transform:translateY(-50%);left:calc(100% + 7px);color:#143e39;text-shadow:0 0 3px white,1px 1px 1px #fff,-1px -1px 1px white,2px 0 2px #fff,-2px 0 2px white,0 -2px 2px white,0 2px 2px white}:is(#marks,#realMarks) .west{left:auto;right:calc(100% + 7px)}:is(#marks,#realMarks) .caption.lift{top:calc(50% - 30px)}:is(#marks,#realMarks) .flag{background:#122f38;color:white;letter-spacing:-.3px;padding:7px 10px;font-size:14px;border-radius:6px;text-shadow:none;box-shadow:0 2px 5px #1232}
 .mapTools,.legend,.float,#pop{box-shadow:0 2px 10px #2440431e,0 0 0 1px #364e5021;border-radius:12px;background:#fffefa;position:absolute;z-index:8}.mapTools{top:18px;left:18px;padding:5px;gap:3px}.toStops{display:none}.mapTools button{border-radius:8px;padding:8px 11px;font-size:13px;font-weight:630}.mapTools [aria-pressed=true]{background:#133b43;color:white}.float{display:grid;right:18px;top:18px}.float button{display:grid;place-items:center;width:42px;height:42px;font-size:23px}.float button+button{border-top:1px solid var(--rule)}.float button:hover{color:#00735c;background:#e4f1e9}.legend{bottom:25px;right:18px;padding:11px 13px;gap:12px;font-size:12px;font-weight:570}.legend i{display:inline-block;vertical-align:1px;background:var(--green);width:16px;height:4px;border-radius:2px;margin-right:5px}.legend i.alt{background:none;border-top:2px dashed #748987}.legend i.check{width:10px;height:10px;background:#e55d29;transform:rotate(45deg);vertical-align:0}.attribution{position:absolute;right:0;bottom:0;font-size:10px;padding:2px 7px;background:#f8fbf5e6;color:#355057}.compass{position:absolute;bottom:24px;left:19px;font-size:12px;text-align:center;font-weight:bold;color:#39585d;pointer-events:none}
 #pop{bottom:26px;left:20px;width:min(375px,calc(100% - 40px));padding:18px 19px;z-index:9;box-shadow:0 7px 28px #193b4330}#pop p{margin:7px 0 11px}#pop h2{font-size:24px;margin-top:7px}#pop .row{padding-top:11px;border-top:1px solid var(--rule);margin-top:13px}#pop .row button{font-size:13px;font-weight:650;color:var(--green)}.close{position:absolute;top:8px;right:9px;font-size:24px;line-height:1;width:32px;height:32px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#122f38;color:white;padding:12px 19px;font-size:14px;z-index:20;border-radius:8px;width:max-content;max-width:90vw}dialog{color:#16333b;padding:24px;background:#fcfbf7;border:0;border-radius:18px;width:min(460px,94vw);box-shadow:0 10px 30px #1128}dialog::backdrop{background:#08212888}dialog p,dialog .action,dialog h3{margin:13px 0}dialog p{font-size:14px}dialog .close{right:12px;top:12px}dialog h2{margin-right:22px}.hide{display:none!important}
 @media(max-height:780px) and (min-width:831px){header{height:54px}main{height:calc(100dvh - 54px)}.intro{padding-top:14px}.intro h1{margin-bottom:5px;font-size:30px}.settings{margin:10px 0}.route{padding:8px}.control{padding:4px 8px}#plan{padding:9px 0}.controls{margin-bottom:4px}.tabs button{padding-top:9px}}
-@media(max-width:830px),(max-height:590px){body{overflow:auto}header{height:55px;padding:7px 16px}.brand{font-size:18px}.brand svg{height:34px;width:35px}.topDate{font-size:12px}.topDate span{display:none}.share{font-size:0;padding:8px;gap:0}.intro{padding:15px 16px 0}main{height:auto;display:flex;flex-direction:column}.intro h1{font-size:clamp(26px,7.2vw,36px);margin:0 0 4px}.settings{margin:9px 0;gap:6px}.routes{gap:5px}.route{padding:7px 8px}.route b{font-size:14px}.route small{font-size:11px}.control{padding:5px 8px}.control .ico{display:none}.control select,.control input{font-size:16px}.control label{font-size:9px}#plan{padding:10px 0}.metric{font-size:17px}.controls{margin-bottom:12px}.controls .action{font-size:13px;min-height:39px;padding:8px 10px}.tabs{padding:0 16px}.book{overflow:visible;overscroll-behavior:auto}#body{padding:15px 16px 45px}#atlas{height:clamp(425px,61svh,580px);order:0}.toStops{display:block}.mapTools{left:10px;top:10px;padding:3px}.mapTools button{padding:6px 9px;font-size:12px}.float{right:10px;top:10px}.float button{width:35px;height:36px}.legend{font-size:11px;padding:7px 9px;right:9px;bottom:22px;gap:9px}.compass{bottom:17px;left:10px}#marks .flag{font-size:12px;padding:6px 8px}#marks .caption{font-size:11px}#marks .num{width:22px;height:22px;font-size:12px}#marks .gate{width:16px;height:16px}#pop{width:calc(100% - 22px);left:11px;bottom:20px;padding:15px}#pop h2{font-size:21px}#pop p{font-size:13px}.topDate .ico{display:none}.legend .extra{display:none}}
+@media(max-width:830px),(max-height:590px){body{overflow:auto}header{height:55px;padding:7px 16px}.brand{font-size:18px}.brand svg{height:34px;width:35px}.topDate{font-size:12px}.topDate span{display:none}.share{font-size:0;padding:8px;gap:0}.intro{padding:15px 16px 0}main{height:auto;display:flex;flex-direction:column}.intro h1{font-size:clamp(26px,7.2vw,36px);margin:0 0 4px}.settings{margin:9px 0;gap:6px}.routes{gap:5px}.route{padding:7px 8px}.route b{font-size:14px}.route small{font-size:11px}.control{padding:5px 8px}.control .ico{display:none}.control select,.control input{font-size:16px}.control label{font-size:9px}#plan{padding:10px 0}.metric{font-size:17px}.controls{margin-bottom:12px}.controls .action{font-size:13px;min-height:39px;padding:8px 10px}.tabs{padding:0 16px}.book{overflow:visible;overscroll-behavior:auto}#body{padding:15px 16px 45px}#atlas{height:clamp(425px,61svh,580px);order:0}.toStops{display:block}.mapTools{left:10px;top:10px;padding:3px}.mapTools button{padding:6px 9px;font-size:12px}.float{right:10px;top:10px}.float button{width:35px;height:36px}.legend{font-size:11px;padding:7px 9px;right:9px;bottom:22px;gap:9px}.compass{bottom:17px;left:10px}:is(#marks,#realMarks) .flag{font-size:12px;padding:6px 8px}:is(#marks,#realMarks) .caption{font-size:11px}:is(#marks,#realMarks) .num{width:22px;height:22px;font-size:12px}:is(#marks,#realMarks) .gate{width:16px;height:16px}#pop{width:calc(100% - 22px);left:11px;bottom:20px;padding:15px}#pop h2{font-size:21px}#pop p{font-size:13px}.topDate .ico{display:none}.legend .extra{display:none}}
 @media(max-width:370px){.brand{font-size:16px}.route b{font-size:12px}.control:first-child{flex:1.4}.control input,.control select{font-size:14px}.intro{padding-inline:11px}.tabs button{font-size:13px}.metric{font-size:16px}.topDate{font-size:11px}}
 @media print{main,.book,body{display:block;height:auto;overflow:visible}.intro{width:100%}#atlas{height:620px}.controls,.tabs,.share,.float,.mapTools,.add{display:none}.item{break-inside:avoid}}
+
+#real{position:absolute;inset:0;z-index:1;background:#deecea;isolation:isolate}
+#real[hidden],#canvas[hidden],#realMarks[hidden],.legend[hidden],.legend [hidden]{display:none!important}
+#real .streetView{filter:saturate(.78) contrast(.97)}
+#realMarks{z-index:4}
+#realMarks .caption:not(.flag){background:#fffffff2;text-shadow:none;box-shadow:0 1px 4px #0b2b3830;border-radius:5px;padding:3px 6px}
+#realMarks .hot .num,#realMarks .hot .end{outline:6px solid #ec6c3a88}
+#realMarks button:focus-visible{outline-color:#163e43}
+#realMarks .hot .caption{background:#103b42;color:#fff}
+#credit{z-index:7;background:#fffffff2;font-size:10.5px;line-height:1.5;text-align:right}
+#credit a{color:#1d4d4c}#credit a:hover{color:#914002}
+.compass{z-index:5;text-shadow:0 0 2px white}
+.photo .compass{color:white;text-shadow:0 1px 2px #000}
+.photo .legend i:not(.alt,.check){background:#00a080}
+#atlas.expanded{position:fixed;inset:0;width:100%;height:100dvh;z-index:14}
+.expanded .toStops{display:none}
+.mapOnly{overflow:hidden}
+.float{overflow:hidden}
+.float button#expand{font-size:26px}
+#fit svg{width:22px;height:22px}
+#pop{max-height:57%;overflow:auto;overscroll-behavior:contain;bottom:29px}
+#pop p{font-size:14px}
+#atlas:has(#pop:not([hidden])) .legend{display:none}
+.legend{bottom:30px;pointer-events:none}
+#realMarks .caption,.legend,.compass{user-select:none}
+#realMarks button{touch-action:manipulation}
+#atlas:not(.withMap) #pathState{font-size:0}
+#atlas:not(.withMap) #pathState::after{content:'Selected';font-size:12px}
+@media(max-width:830px),(max-height:590px){
+ #pop{max-height:56%;bottom:24px;padding:13px 15px}
+ #pop p{font-size:13px}#pop .row{margin-top:9px;padding-top:8px}
+ .legend{bottom:25px}
+ #credit{font-size:10px;padding-inline:5px}
+ #realMarks .caption:not(.flag){padding:3px 4px}
+}
+@media(max-width:390px){
+ .mapTools button{padding:6px 7px}.mapTools{gap:1px}
+ .legend{gap:6px;padding:6px 7px;font-size:10px}
+ .legend i{margin-right:4px}
+}
+@media(max-width:355px){.compass{display:none}#credit{font-size:9px}}
+@media(max-height:420px) and (orientation:landscape){
+ #atlas.expanded #pop{width:min(345px,48%);max-height:69%}
+}
+
 </style>
 </head>
 <body>
@@ -38,11 +85,12 @@ main{display:grid;grid-template-columns:clamp(430px,35vw,540px) 1fr;grid-templat
 <div class="controls"><button id="go" class="action">Google Maps</button><button class="action outline" id="traffic">Road checks</button></div>
 </section>
 <section id="atlas" aria-label="Interactive regional route map">
+<div id="real" hidden aria-label="Street and aerial map. Drag, scroll or pinch to explore."></div><div id="realMarks" hidden></div>
 <div id="canvas" tabindex="0" aria-label="Drag to pan. Use plus, minus or the arrow keys. Select a stop for details."><div id="tiles"></div><svg id="paint" role="img" aria-label="Road trip corridors and landmarks"></svg><div id="marks"></div></div>
-<div class="mapTools"><button id="atlasBtn" aria-pressed="true">Atlas</button><button id="roadBtn" aria-pressed="false">Streets</button><button data-tab="1" class="toStops">Stops ↓</button></div>
-<div class="float"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit whole route" title="Fit whole route">⛶</button></div>
+<div class="mapTools"><button id="roadBtn" aria-pressed="false">Streets</button><button id="airBtn" aria-pressed="false">Aerial</button><button id="atlasBtn" aria-pressed="true">Atlas</button><button data-tab="1" class="toStops">Stops ↓</button></div>
+<div class="float"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit whole route" title="Fit whole route"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><button id="expand" aria-label="Full screen" aria-pressed="false" title="Full screen">⛶</button></div>
 <div class="compass">N<br><svg width="22" height="32" viewBox="0 0 22 32"><path d="M11 1 20 30 11 23 2 30Z" fill="#fffefa" stroke="#244855"/><path d="M11 1 11 23 2 30Z" fill="#244855"/></svg></div>
-<div class="legend"><span><i></i>Selected</span><span><i class="alt"></i>Alternate</span><span><i class="check"></i>Check</span></div>
+<div class="legend"><span id="pathKey"><i></i><span id="pathState">Selected</span></span><span id="altKey"><i class="alt"></i>Alt. corridor</span><span id="checkKey"><i class="check"></i>Check</span></div>
 <div class="attribution" id="credit"></div><article id="pop" hidden aria-live="polite"></article></section>
 <section class="book side"><nav class="tabs" aria-label="Trip guide"></nav><div id="body"></div></section>
 </main>
@@ -65,7 +113,7 @@ if(![0,1,2].includes(route))route=0;if(!Number.isInteger(depart)||depart<0||depa
 const clock=m=>Math.floor(m%1440/60)%12||12;
 const time=m=>clock(m)+':'+String(m%60).padStart(2,'0')+(m%1440>=720?' PM':' AM')+(m>=1440?' Sun':'');
 const dur=m=>(m>=60?Math.floor(m/60)+'h ':'')+(m%60?m%60+'m':'');
-const starts=[[73.983,40.754],[73.976,40.683]],end=[80.078,32.931];
+const starts=[[73.98295,40.75354],[73.97542,40.68265]],end=[80.077621,32.931074];
 
 // Positions use degrees west, then north. Times are planning offsets, excluding breaks.
 const db={};
@@ -76,43 +124,43 @@ function stop(id,xy,min,place,title,exit,addr,text,length,ref='',active=true){
 function gate(id,xy,min,place,title,exit,text,refs){db[id]={id,xy,min,place,title,exit,text,refs,kind:'gate'}}
 gate('fork',[74.18,40.7],23,'Newark','Pick a corridor before Newark','New Jersey · I-78 or Turnpike','Compare full-trip ETAs before leaving. When both routes are clear and within 20 minutes, I’d take the shorter I-95 drive. If I-81 leads by more and mountain conditions are good, go west. From Brooklyn the crossing choice comes first.',[['NJ traffic','NJ'],['NY traffic','NY']]);
 gate('len',[75.875,40.58],110,'Lenhartsville','Maiden Creek bridge work','PA · I-78 west near PA-143','PennDOT lists bridge replacement through summer 2028. Watch the lane markings near Lenhartsville before the Hamburg stop.',[['PennDOT','pa'],['511PA','PA']]);
-stop('hamb',[76.002,40.562],120,'Hamburg','Wawa · Hamburg','PA · I-78 W · Exit 29B / PA-61 N','Wawa, 515 Lowland Rd, Hamburg, PA 19526','First coffee, breakfast sandwiches, hoagies, fuel and restrooms. Take PA-61 north. Love’s at 3700 Mountain Rd is an alternative at this interchange.',15);
+stop('hamb',[76.00769, 40.564392],120,'Hamburg','Wawa · Hamburg','PA · I-78 W · Exit 29B / PA-61 N','Wawa, 515 Lowland Rd, Hamburg, PA 19526','First coffee, breakfast sandwiches, hoagies, fuel and restrooms. Take PA-61 north. Love’s at 3700 Mountain Rd is an alternative at this interchange.',15);
 gate('pa81',[76.546,40.475],148,'I-81 south','Join I-81 toward Harrisburg','PA · I-78 west ends','Follow I-81 south for Harrisburg and Carlisle. Stay on 81 past Hagerstown, through West Virginia and into the Shenandoah Valley.',[['Pennsylvania cameras','PA'],['West Virginia','WV']]);
-stop('carl',[77.242,40.182],187,'Carlisle','Sheetz · Carlisle','PA · I-81 S · Exit 44','Sheetz, 1900 Ritner Hwy, Carlisle, PA 17013','Earlier lunch option after Harrisburg. About 0.4 mile off the exit with made-to-order food, fuel and restrooms. Dunkin’ and Burger King are closer to the ramp at 370 Allen Rd.',15,'',false);
-stop('clear',[78.091,39.278],262,'Clear Brook','Virginia Welcome Center','VA · I-81 S · Mile 320','Virginia Welcome Center I-81 South Clear Brook VA','Car break just after the West Virginia line. Walk, swap drivers and use the restrooms. No fuel or hot meal. Skip if everyone is comfortable to Mount Crawford.',10,'rest');
+stop('carl',[77.24144, 40.190426],187,'Carlisle','Sheetz · Carlisle','PA · I-81 S · Exit 44','Sheetz, 1900 Ritner Hwy, Carlisle, PA 17013','Earlier lunch option after Harrisburg. About 0.4 mile off the exit with made-to-order food, fuel and restrooms. Dunkin’ and Burger King are closer to the ramp at 370 Allen Rd.',15,'',false);
+stop('clear',[78.11277, 39.244085],262,'Clear Brook','Virginia Welcome Center','VA · I-81 S · Mile 320','Virginia Welcome Center I-81 South Clear Brook VA','Car break just after the West Virginia line. Walk, swap drivers and use the restrooms. No fuel or hot meal. Skip if everyone is comfortable to Mount Crawford.',10,'rest');
 gate('valley',[78.348,39.002],284,'Strasburg','Look for shoulder closures','VA · I-81 · Miles 302–294','VDOT lists long-term shoulder closures and possible overnight lane restrictions near the I-66 junction. Stay south on I-81 toward Harrisonburg.',[['VDOT bulletin','valley'],['VA 511','VA']]);
-stop('buc',[78.941,38.36],339,'Mt Crawford','Buc-ee’s · Mount Crawford','VA · I-81 · Exit 240','Buc-ee’s, 6500 Buc-ees Blvd, Mount Crawford, VA 22841','Best all-around lunch stop. Large restrooms, brisket sandwiches, snacks and plenty of pumps. Stay out of the shopping aisles for a quick turnaround. If the ramps back up, try Sheetz at 280 Parsons Ct.',20,'buc');
+stop('buc',[78.92614, 38.35443],339,'Mt Crawford','Buc-ee’s · Mount Crawford','VA · I-81 · Exit 240','Buc-ee’s, 6500 Buc-ees Blvd, Mount Crawford, VA 22841','Best all-around lunch stop. Large restrooms, brisket sandwiches, snacks and plenty of pumps. Stay out of the shopping aisles for a quick turnaround. If the ramps back up, try Sheetz at 280 Parsons Ct.',20,'buc');
 gate('sta',[79.034,38.124],353,'Staunton','Stay on I-81 past Staunton','VA · Miles 240–234 and 227–221','VDOT lists narrow shoulders near Mount Sidney and continuous lane shifts at Staunton. The one-lane restriction at Exit 221 is on the I-64 east ramp. Southbound through traffic stays on I-81.',[['VDOT bulletin','valley'],['VA 511','VA']]);
 gate('sal',[79.923,37.415],419,'Roanoke','Watch the Exit 150 signs','VA · I-81 · Miles 150–143','Widening near Daleville and Roanoke. Expect barriers and changing exit signs. Stay on I-81 south. The separate stretch at exits 141–137 has reopened to three lanes each way.',[['Salem district','salem'],['Cameras','VA']]);
-stop('max',[80.886,36.934],478,'Max Meadows','Love’s · Max Meadows','VA · I-81 · Exit 84','Love’s Travel Stop, 145 Major Grahams Rd, Max Meadows, VA 24360','Last planned stop before the mountain descent. Fuel, restrooms and a 24-hour Subway. Use the car side and check Fancy Gap cameras before leaving. Exit 81 comes up in about three miles.',15,'ex84');
+stop('max',[80.88307, 36.95141],478,'Max Meadows','Love’s · Max Meadows','VA · I-81 · Exit 84','Love’s Travel Stop, 145 Major Grahams Rd, Max Meadows, VA 24360','Last planned stop before the mountain descent. Fuel, restrooms and a 24-hour Subway. Use the car side and check Fancy Gap cameras before leaving. Exit 81 comes up in about three miles.',15,'ex84');
 gate('turn77',[80.947,36.942],482,'Fort Chiswell','Leave I-81 for Charlotte','VA · I-81 · Exit 81','Follow I-77 SOUTH toward Charlotte, then Statesville. Do not follow I-81 toward Bristol. Exit 80 on I-81 would take you beyond this turn.',[['Watch the interchange','wvideo'],['VA 511','VA']]);
 gate('gap',[80.706,36.65],508,'Fancy Gap','Check visibility on the descent','VA · I-77 S · Around Exit 8 to NC','Expect darkness. Check the I-77 cameras and forecast before committing. Fog, ice or high winds are reasons to reconsider this route in NYC. Follow posted variable limits. VDOT also flags ramp shoulder work at Exit 8.',[['Virginia cameras','VA'],['NWS point forecast','gap'],['Daytime drive video','gvideo']]);
-stop('lamb',[80.711,36.577],516,'Lambsburg','Love’s · Lambsburg','VA · I-77 · Exit 1','Love’s Travel Stop, 227 Old Pipers Gap Rd, Lambsburg, VA 24351','Backup below Fancy Gap. Fuel, restrooms, McDonald’s until 11 PM and Subway until midnight at last check. Take a driver break here if you skipped Max Meadows.',15,'lamb',false);
+stop('lamb',[80.74052, 36.57865],516,'Lambsburg','Love’s · Lambsburg','VA · I-77 · Exit 1','Love’s Travel Stop, 227 Old Pipers Gap Rd, Lambsburg, VA 24351','Backup below Fancy Gap. Fuel, restrooms, McDonald’s until 11 PM and Subway until midnight at last check. Take a driver break here if you skipped Max Meadows.',15,'lamb',false);
 gate('yad',[80.822,36.234],539,'Elkin','Yadkin River bridge','NC · I-77 at NC-268','NCDOT shifted northbound traffic onto the southbound bridge during replacement. Watch for two-way traffic separated by barriers. Check DriveNC for changes.',[['NCDOT','yad'],['DriveNC','NC']]);
 gate('clt',[80.865,35.597],579,'Lake Norman','Price the Charlotte express lanes','NC · I-77 · Exits 36–11','Expect shifting lanes at NC-150 in Mooresville. Compare the toll posted at each express entrance with the current time saving. Stay in regular lanes for a clear run. The toll lanes are optional.',[['NC Quick Pass','ex77'],['Bridge work','meck'],['DriveNC','NC']]);
-stop('rock',[81.001,34.901],627,'Rock Hill','QuikTrip · Rock Hill','SC · I-77 · Exit 77','QuikTrip, 1169 Anderson Rd S, Rock Hill, SC 29730','A short fuel and bathroom break just beyond Charlotte. Pizza, snacks and drinks. The store is open 24 hours. Check kitchen hours on arrival. ONE9 is nearby at 1155 Anderson Rd S.',10,'qt');
+stop('rock',[80.978218, 34.912788],627,'Rock Hill','QuikTrip · Rock Hill','SC · I-77 · Exit 77','QuikTrip, 1169 Anderson Rd S, Rock Hill, SC 29730','A short fuel and bathroom break just beyond Charlotte. Pizza, snacks and drinks. The store is open 24 hours. Check kitchen hours on arrival. ONE9 is nearby at 1155 Anderson Rd S.',10,'qt');
 gate('cola',[81.018,33.927],694,'Columbia','Join I-26 east for Charleston','SC · South end of I-77','Stay on I-77 around Columbia and follow I-26 east toward Charleston. Keep going on I-26 through the I-95 junction. Check SC 511 for night work and traffic near Summerville.',[['SC 511','SC']]);
-stop('whit',[75.003,39.886],92,'Cherry Hill','Walt Whitman Service Area','NJ · Turnpike S · Mile 30.2','Walt Whitman Service Area, New Jersey Turnpike South, Cherry Hill Township, NJ','Early backup between interchanges 4 and 3. Starbucks, Shake Shack, Sunoco and family restroom. No surface street detour. Good before the Delaware split.',10,'whit',false);
+stop('whit',[75.002763, 39.885918],92,'Cherry Hill','Walt Whitman Service Area','NJ · Turnpike S · Mile 30.2','Walt Whitman Service Area, New Jersey Turnpike South, Cherry Hill Township, NJ','Early backup between interchanges 4 and 3. Starbucks, Shake Shack, Sunoco and family restroom. No surface street detour. Good before the Delaware split.',10,'whit',false);
 gate('del',[75.654,39.677],133,'Christiana','Decide before Delaware Exit 4A','DE · I-95 S / DE-1 S','Stay on I-95 toward Baltimore unless the full US-301 route saves meaningful time. Take 4A for DE-1 south, then Exit 147 for US-301. The Biden Welcome Center is beyond this fork on I-95.',[['DelDOT','DE'],['Bridge cameras','https://www.delawarememorialbridge.com/dmb-travel']]);
-stop('biden',[75.691,39.662],138,'Newark, DE','Biden Welcome Center','DE · I-95 service plaza near mile 5','Biden Welcome Center, 520 JFK Memorial Hwy, Newark, DE','Easy bathroom and fuel stop in the median. Sunoco, Starbucks, Burger King, pizza and pastries. Pass it for Maryland House if traffic is moving and no one needs a break.',15,'biden');
-stop('mary',[76.215,39.526],173,'Aberdeen','Maryland House','MD · I-95 · Mile 82','Maryland House Travel Plaza, Aberdeen, MD','Median travel plaza with restrooms, a food court and Sunoco. A good lunch alternative if you skipped Delaware. Check the Baltimore tunnels here.',20,'mary',false);
+stop('biden',[75.69126, 39.66211],138,'Newark, DE','Biden Welcome Center','DE · I-95 service plaza near mile 5','Biden Welcome Center, 520 JFK Memorial Hwy, Newark, DE','Easy bathroom and fuel stop in the median. Sunoco, Starbucks, Burger King, pizza and pastries. Pass it for Maryland House if traffic is moving and no one needs a break.',15,'biden');
+stop('mary',[76.23222, 39.49747],173,'Aberdeen','Maryland House','MD · I-95 · Mile 82','Maryland House Travel Plaza, Aberdeen, MD','Median travel plaza with restrooms, a food court and Sunoco. A good lunch alternative if you skipped Delaware. Check the Baltimore tunnels here.',20,'mary',false);
 gate('md24',[76.316,39.464],178,'Edgewood','MD-24 work zone','MD · I-95 · Exit 77','MDTA moved southbound traffic to the right of the work area and removed the previous left-lane split. The newer December notice is for northbound drivers. Follow current markings.',[['MDTA project','md24'],['CHART','MD']]);
 gate('balt',[76.542,39.293],200,'Baltimore','Compare the two tunnels','MD · I-95 or I-895','Default to I-95 through Fort McHenry. Take I-895 through the Harbor Tunnel if faster, then rejoin I-95. Both tunnels cost the same. The eastern Key Bridge crossing is unavailable. Check MD-295 only if navigation shows a real gain.',[['Tunnel advisories','md'],['Traffic cameras','MD']]);
 gate('dc',[76.944,39.022],232,'Beltway','Follow Richmond at College Park','MD · I-95 / I-495 inner loop','Follow I-95 south around the east and south side of Washington toward the Woodrow Wilson Bridge and Springfield. Compare the crossing before College Park. Avoid a downtown detour for a tiny ETA gain.',[['CHART','MD'],['VA 511','VA']]);
 gate('spr',[77.18,38.794],279,'Springfield','Check the direction before entering','VA · I-95 / I-395 Express','Typical Saturday runs south until 2 PM, closes 2–4 PM, then runs north. A 9 AM departure is too close to rely on it. Use regular I-95 unless signs confirm southbound access and the toll is worth it. Never wait for 4 PM for a southbound trip.',[['Direction & schedule','exp'],['VA 511','VA']]);
-stop('dale',[77.33,38.588],300,'Dale City','Dale City car rest area','VA · I-95 S · Mile 155','Dale City Car-Only Safety Rest Area South, I-95, Dumfries, VA','Quick 24-hour restroom stop off the regular lanes. No fuel. Use the car entrance, not the truck-only rest area a mile farther south.',10,'rest',false);
+stop('dale',[77.2984, 38.6198],300,'Dale City','Dale City car rest area','VA · I-95 S · Mile 155','Dale City Car-Only Safety Rest Area South, I-95, Dumfries, VA','Quick 24-hour restroom stop off the regular lanes. No fuel. Use the car entrance, not the truck-only rest area a mile farther south.',10,'rest',false);
 gate('fred',[77.5,38.345],334,'Fredericksburg','Follow the through lanes','VA · I-95 · Before Exit 133','For Charleston, follow THROUGH past exits 133 and 130. These are separate from paid express lanes. VDOT’s listed southbound local-lane closures are Sunday–Friday nights, 8 PM–8 AM, outside this Saturday afternoon pass.',[['VDOT weekly alert','fred'],['Drive-through video','fvideo']]);
-stop('wawa',[77.515,38.132],350,'Thornburg','Wawa · Thornburg','VA · I-95 · Exit 118','Wawa, 5226 Mudd Tavern Rd, Woodford, VA 22580','Fuel and a made-to-order hoagie after Fredericksburg. About a quarter mile west of I-95. If a restroom is out of service, Sheetz at 5015 Mudd Tavern Rd is the nearby backup.',20);
-stop('graso',[76.197,38.964],199,'Grasonville','Wawa · Grasonville','MD · US-50/301 W · Exit 45A','Wawa, 101 Hissey Rd, Grasonville, MD','Fuel, sandwiches, coffee and a bathroom before the Chesapeake Bay Bridge. Check wind advisories and bridge queues before leaving.',15);
+stop('wawa',[77.516095, 38.1316348],350,'Thornburg','Wawa · Thornburg','VA · I-95 · Exit 118','Wawa, 5226 Mudd Tavern Rd, Woodford, VA 22580','Fuel and a made-to-order hoagie after Fredericksburg. About a quarter mile west of I-95. If a restroom is out of service, Sheetz at 5015 Mudd Tavern Rd is the nearby backup.',20);
+stop('graso',[76.193918, 38.965378],199,'Grasonville','Wawa · Grasonville','MD · US-50/301 W · Exit 45A','Wawa, 101 Hissey Rd, Grasonville, MD','Fuel, sandwiches, coffee and a bathroom before the Chesapeake Bay Bridge. Check wind advisories and bridge queues before leaving.',15);
 gate('bridge',[76.388,38.991],211,'Bay Bridge','Cross west toward Annapolis','MD · US-50 W / US-301 S','There is no westbound Bay Bridge toll. For the full bypass, stay with US-301 south at Bowie toward Waldorf. A route marked US-301 can still send you onto the Beltway via US-50. Keep the Nice Bridge waypoint for the full bypass.',[['Bay Bridge','bay'],['CHART','MD']]);
-gate('nice',[76.992,38.359],281,'Potomac','Cross the Nice/Middleton Bridge','MD to VA · US-301 south','This southbound crossing is tolled. Continue to Bowling Green, then VA-207 toward Carmel Church to rejoin I-95 south at Exit 104. Signals through Waldorf can eat up the savings.',[['Maryland tolls','mdt'],['Virginia','VA']]);
-stop('carmel',[77.473,37.927],363,'Carmel Church','Love’s · Ruther Glen','VA · I-95 · Exit 104 / VA-207','Love’s Travel Stop, 23845 Rogers Clark Blvd, Ruther Glen, VA','At the return to I-95. Restrooms, gas, 24-hour Subway and pizza. A convenient time to compare the two routes around Richmond.',20,'ex104');
+gate('nice',[76.9934, 38.3618],281,'Potomac','Cross the Nice/Middleton Bridge','MD to VA · US-301 south','This southbound crossing is tolled. Continue to Bowling Green, then VA-207 toward Carmel Church to rejoin I-95 south at Exit 104. Signals through Waldorf can eat up the savings.',[['Maryland tolls','mdt'],['Virginia','VA']]);
+stop('carmel',[77.465815, 37.937868],363,'Carmel Church','Love’s · Ruther Glen','VA · I-95 · Exit 104 / VA-207','Love’s Travel Stop, 23845 Rogers Clark Blvd, Ruther Glen, VA','At the return to I-95. Restrooms, gas, 24-hour Subway and pizza. A convenient time to compare the two routes around Richmond.',20,'ex104');
 gate('ric',[77.454,37.666],385,'Richmond','Check I-295 before Exit 84A','VA · North of Richmond','Compare ETAs to south of Petersburg. If I-95 is moving, stay on it through Richmond. Take I-295 south toward Rocky Mount if it saves time. It rejoins I-95 south of Petersburg.',[['VA 511','VA']]);
-stop('skip',[77.568,36.596],465,'Skippers','Love’s · Skippers','VA · I-95 · Exit 4','Love’s Travel Stop, 770 Moores Ferry Rd, Skippers, VA','Fuel, restrooms and 24-hour McDonald’s close to the state line. A useful driver change before North Carolina. Individual restroom reviews vary.',10,'ex4');
-stop('kenly',[78.143,35.578],536,'Kenly','Kenly 95 Truckstop','NC · I-95 · Exit 106','Kenly 95 Truckstop, 923 Johnston Pkwy, Kenly, NC 27542','Best dinner selection on this leg. Use the passenger-car side for gas and restrooms. Wendy’s is open 24 hours. Iron Skillet serves a sit-down meal until 11 PM Saturday if you have longer.',20,'kenly');
+stop('skip',[77.56065, 36.60545],465,'Skippers','Love’s · Skippers','VA · I-95 · Exit 4','Love’s Travel Stop, 770 Moores Ferry Rd, Skippers, VA','Fuel, restrooms and 24-hour McDonald’s close to the state line. A useful driver change before North Carolina. Individual restroom reviews vary.',10,'ex4');
+stop('kenly',[78.1457, 35.58201],536,'Kenly','Kenly 95 Truckstop','NC · I-95 · Exit 106','Kenly 95 Truckstop, 923 Johnston Pkwy, Kenly, NC 27542','Best dinner selection on this leg. Use the passenger-car side for gas and restrooms. Wendy’s is open 24 hours. Iron Skillet serves a sit-down meal until 11 PM Saturday if you have longer.',20,'kenly');
 gate('dunn',[78.546,35.375],560,'Dunn','Benson to Fayetteville','NC · I-95 · Miles 81–55','Check DriveNC for the status of widening and interchange work around Benson and Dunn. Old ramp notices are date-specific. Follow current signs, especially after dark.',[['Project limits','nca'],['DriveNC','NC']]);
 gate('lumb',[79.016,34.677],612,'Lumberton','Robeson County work zones','NC · I-95 · Miles 37–13','NCDOT lists widening from mile 37 to 21 and a separate project through Lumberton from 21 to 13. Watch for lane shifts, narrow shoulders and changing access near exits 20, 19 and 17.',[['South of Fayetteville','ncb'],['Lumberton','ncc'],['DriveNC','NC']]);
-stop('fl',[79.695,34.272],649,'Florence','Buc-ee’s · Florence','SC · I-95 · Exit 170','Buc-ee’s, 3390 N Williston Rd, Florence, SC 29506','Large 24-hour restroom and fuel stop with brisket and snacks. Allow extra time for a crowded lot. Pilot at 3006 N Williston Rd is closer to the ramp. About two hours remain.',15,'fl');
+stop('fl',[79.70216, 34.272365],649,'Florence','Buc-ee’s · Florence','SC · I-95 · Exit 170','Buc-ee’s, 3390 N Williston Rd, Florence, SC 29506','Large 24-hour restroom and fuel stop with brisket and snacks. Allow extra time for a crowded lot. Pilot at 3006 N Williston Rd is closer to the ramp. About two hours remain.',15,'fl');
 gate('sc26',[80.553,33.317],724,'I-26 east','Follow Charleston at Exit 86','SC · I-95 to I-26 east','Take I-26 east toward Charleston, not west to Columbia. The interchange project finished in November. Expect about 40 interstate miles left before Ashley Phosphate Road.',[['SCDOT completion','done'],['SC 511','SC']]);
 const list=[['fork','len','hamb','pa81','carl','clear','valley','buc','sta','sal','max','turn77','gap','lamb','yad','clt','rock','cola'],['fork','whit','del','biden','mary','md24','balt','dc','spr','dale','fred','wawa','ric','skip','kenly','dunn','lumb','fl','sc26'],['fork','whit','del','graso','bridge','nice','carmel','ric','skip','kenly','dunn','lumb','fl','sc26']];
 const planStops=new Set(Object.values(db).filter(d=>d.active).map(d=>d.id));
@@ -174,9 +222,9 @@ $('#from').value=start;$('#leave').value=[Math.floor(depart/60),depart%60].map(x
 $('.routes').innerHTML=labels.map((k,i)=>'<button class="route" aria-pressed="'+(i===route)+'" data-route="'+i+'"><b><i class="dot"></i>'+k+'</b><small>'+[start?'841 mi':'842 mi','~750 mi','~765 mi'][i]+'</small></button>').join('');
 $('#plan').innerHTML=[['Driving est.',dur(base())],['Breaks',dur(breaks())],['Plan around',time(depart+base()+breaks())]].map(([k,v])=>'<div><div class="type">'+k+'</div><span class="metric">'+v+'</span></div>').join('');
 $('.tabs').innerHTML=tabs.map((k,i)=>'<button aria-pressed="'+(i===page)+'" data-tab="'+i+'">'+k+(i===1?' ('+planned().length+')':'')+'</button>').join('');
-$('#body').innerHTML=page===0?timing()+'<div class="row"><h2>Drive south</h2><span class="tag">Estimates · ET</span></div><p class="lead">'+(start?'Barclays Center':'Bryant Park')+' is a sample start. Tap a row to find it on the map. '+(depart===540?'':'The forecast below is for 9 AM only.')+'</p><details><summary style="cursor:pointer;color:#006453;font-weight:600;font-size:14px">Compare Saturday forecast ranges</summary>'+forecasts()+'</details>'+itinerary().filter(d=>d.kind!=='stop'||d.on).map(d=>item(d)).join(''):
+$('#body').innerHTML=page===0?timing()+'<div class="row"><h2>Drive south</h2><span class="tag">Estimates · ET</span></div><p class="lead">'+(start?'Barclays Center':'Bryant Park')+' is a sample start. Tap a row or a map pin to zoom in. Use Aerial to see the area from above. '+(depart===540?'':'The forecast below is for 9 AM only.')+'</p><details><summary style="cursor:pointer;color:#006453;font-weight:600;font-size:14px">Compare Saturday forecast ranges</summary>'+forecasts()+'</details>'+itinerary().filter(d=>d.kind!=='stop'||d.on).map(d=>item(d)).join(''):
 page===1?'<div class="row"><h2>Food, fuel & restrooms</h2></div><p class="lead">Add or remove breaks to update arrival. The places below favor staffed travel centers, food choices and easy re-entry. Cleanliness and safety vary. After dark, use busy, well-lit parking near the entrance.</p>'+pins().map(d=>item(d,true)).join(''):page===2?road():costs();
-$('#body').innerHTML+='<p class="foot">Dec 15, 2026 planning snapshot · Times are estimates. Use current directions and posted signs. Have a passenger check updates, or pull over first.</p>';
+$('#body').innerHTML+='<p class="foot">Streets and Aerial show an OSRM route preview through your selected breaks. Dashed lines show approximate corridors. Map imagery may be older. Route times are separate estimates from Dec 15, 2026. Use current directions and posted signs. Have a passenger check updates, or pull over first.</p>';
 save();draw();popup();
 }
 function showModal(title,html){$('#modal').innerHTML='<button class="close" aria-label="Close" onclick="this.closest(\'dialog\').close()">×</button><h2>'+title+'</h2>'+html;$('#modal').showModal()}
@@ -196,11 +244,11 @@ $('#from').onchange=e=>{start=+e.target.value;reset()};$('#leave').onchange=e=>{
 function reset(){page=0;selected=null;$('.book').scrollTop=0;fit();render()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;
 if(t.route!==undefined){route=+t.route;reset()}
-if(t.tab!==undefined){page=+t.tab;$('.book').scrollTop=0;selected=null;render();if(b.classList.contains('toStops'))$('.book').scrollIntoView({block:'start'})}
+if(t.tab!==undefined){if(selected)fit();page=+t.tab;$('.book').scrollTop=0;selected=null;render();if(b.classList.contains('toStops'))$('.book').scrollIntoView({block:'start'})}
 if(t.add){if(planStops.has(t.add))planStops.delete(t.add);else planStops.add(t.add);render();message('Planned arrival · '+time(depart+base()+breaks()))}
 if(t.pin)focusPoint(t.pin);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').open){selected=null;draw();popup()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').open){if(expanded&&!selected){fullMap(false);return}selected=null;fit();draw();popup()}});
 
 // Schematic centerlines for the regional atlas. Detailed navigation is delegated to Maps.
 const parse=s=>s.trim().split(/ +/).map(v=>v.split(',').map(Number));
@@ -218,8 +266,246 @@ const towns=[['Pittsburgh',80,40.44],['Philadelphia',75.16,39.95],['Baltimore',7
 const stateNames=[['PENNSYLVANIA',78.52,41.22],['VIRGINIA',78.94,37.07],['WEST VIRGINIA',80.78,38.85],['NORTH CAROLINA',78.9,35.37],['SOUTH CAROLINA',80.96,33.64],['TENNESSEE',84.06,36.1],['GEORGIA',83.36,33.28],['OHIO',82.88,40.66],['NJ',74.6,40.03],['MD',76.78,39.52],['DE',75.41,38.89]];
 const Y=n=>Math.asinh(Math.tan(n*Math.PI/180))*180/Math.PI;
 let w,h,z=1,cx,cy,scale,street=false,project,origX,origY,unit,tileTimer;
-function fit(){z=1;cx=77.76;cy=Y(36.84)}
+// The atlas is built in. Streets and Aerial use a slippy map when online.
+let map=null,mode='atlas',layer=null,frame=0,reframe=true,expanded=false,scene='',preview=null,routeInk,shadow,other,prevGeometry,anchors={};
+let delivery=0,retryAfter=0,controller=null,chosenMode=false;
+const cache=new Map(), latlon=([west,north])=>[north,-west];
+const creditLink=(url,label)=>'<a target="_blank" rel="noopener" href="'+url+'">'+label+'</a>';
+const osmCredit=creditLink('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors');
+function resizeTrip(){
+ if(map&&mode!=='atlas'){
+  map.invalidateSize({pan:false,animate:false});
+  if(selected)seePin(selected);
+  else if(reframe)frameTrip();
+  renderPins();
+ }else draw();
+}
+function fullMap(on){
+ expanded=on;
+ $('#atlas').classList.toggle('expanded',on);
+ document.body.classList.toggle('mapOnly',on);
+ $('#expand').setAttribute('aria-pressed',on);
+ $('#expand').title=on?'Exit full screen':'Full screen';
+ $('#expand').setAttribute('aria-label',$('#expand').title);
+ $('#expand').innerHTML=on?'&times;':'⛶';
+ resizeTrip();
+}
+function frameTrip(){
+ const narrow=map.getSize().x<510;
+ map.fitBounds(L.latLngBounds([starts[start],end,[81.13,34.65]].map(latlon)),{paddingTopLeft:[narrow?29:44,narrow?74:91],paddingBottomRight:[narrow?59:86,narrow?81:96],animate:false});
+ reframe=true;
+}
+function loadTiles(){
+ const photo=mode==='aerial';
+ if(layer)map.removeLayer(layer);
+ let errors=0,ok=0;
+ const fresh=L.tileLayer(photo?'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}':'https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   maxNativeZoom:photo?16:19,maxZoom:19,noWrap:true,updateWhenIdle:true,keepBuffer:1,className:photo?'aerialView':'streetView'
+ });
+ layer=fresh;
+ fresh.on('loading',()=>{errors=ok=0}).on('tileload',()=>ok++).on('tileerror',()=>errors++).on('load',()=>{
+  if(fresh!==layer||mode==='atlas'||ok||errors<2)return;
+  chooseLayer(photo?'streets':'atlas');
+  message(photo?'Aerial imagery unavailable. Showing streets.':'Offline map · Streets unavailable. Try again when online.');
+ });
+ fresh.addTo(map);
+}
+function chooseLayer(name){
+ chosenMode=true;
+ const old=mode;
+ if(!map&&name==='aerial'){message('Aerial view needs the online map. Reload when connected.');return}
+ mode=map?name:'atlas';
+ street=!map&&name==='streets';
+ const real=mode!=='atlas';
+ $('#real').hidden=$('#realMarks').hidden=!real;
+ $('#canvas').hidden=real;
+ $('#atlas').classList.toggle('withMap',real);
+ $('#atlas').classList.toggle('photo',name==='aerial');
+ $('#airBtn').setAttribute('aria-pressed',name==='aerial');
+ if(real){
+  clearTimeout(tileTimer);
+  $('#tiles').innerHTML='';
+  map.invalidateSize({pan:false,animate:false});
+  if(old==='atlas'){
+   if(selected)seePin(selected);else frameTrip();
+  }
+  if(name!==old||!layer)loadTiles();
+  draw();
+ }else{
+  if(layer){map.removeLayer(layer);layer=null}
+  if(old!=='atlas')fit();
+  if(selected){draw();focusPoint(selected)}else draw();
+ }
+}
+function initMap(){
+ if(!window.L){if(!chosenMode)chooseLayer('streets');return}
+ try{
+  map=L.map('real',{zoomControl:false,attributionControl:false,preferCanvas:true,zoomSnap:.1,minZoom:3,maxZoom:19,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,worldCopyJump:false,maxBounds:[[14,-136],[65,-40]],maxBoundsViscosity:.8});
+  other=L.layerGroup().addTo(map);
+  shadow=L.polyline([],{color:'#fff',weight:9,opacity:.95,interactive:false,smoothFactor:.65}).addTo(map);
+  routeInk=L.polyline([],{color:'#00755d',weight:5.3,opacity:.97,interactive:false,smoothFactor:.65}).addTo(map);
+  map.on('move zoom',()=>{
+   if(frame||mode==='atlas')return;
+   frame=requestAnimationFrame(()=>{frame=0;if(mode!=='atlas')renderPins()});
+  });
+  map.on('zoomend',()=>{if(mode!=='atlas'&&scene)paintInk()});
+  map.on('dragstart zoomstart',()=>{reframe=false});
+  if(!chosenMode||street)chooseLayer('streets');
+ }catch(err){
+  console.warn('Map initialization failed',err);
+  map=null;chooseLayer('streets');
+ }
+}
+function seePin(id){
+ const d=itinerary().find(p=>p.id===id);if(!d)return;
+ const ll=anchors[id]||latlon(d.xy),depth=d.kind==='gate'?10.5:d.kind==='end'?15:15.5;
+ const size=map.getSize(),bottom=$('#pop').offsetHeight+34;
+ const pos=map.project(ll,depth);
+ pos.y+=Math.max(0,(bottom-58)/2);
+ if(size.x>805)pos.x-=82;
+ map.setView(map.unproject(pos,depth),depth,{animate:false});
+ reframe=false;
+ renderPins();
+}
+function renderPins(){
+ if(!map||mode==='atlas')return;
+ const {x:mw,y:mh}=map.getSize(),zoom=map.getZoom(),small=mw<510;
+ const objects=itinerary(),boxes=[[0,0,small?258:244,58],[mw-66,0,mw,188],[mw-304,mh-74,mw,mh]];
+ const rank=d=>d.id===selected?0:d.kind==='end'?1:d.on?2:['spr','gap','sc26','bridge','pa81','balt','ric','clt'].includes(d.id)?3:d.kind==='gate'?4:5;
+ const place=(x,y,width,height,force=false)=>{
+  const rect=[x-width/2,y-height/2,x+width/2,y+height/2];
+  if(!force&&(rect[0]<3||rect[1]<4||rect[2]>mw-3||rect[3]>mh-4||boxes.some(t=>t[0]<rect[2]&&t[2]>rect[0]&&t[1]<rect[3]&&t[3]>rect[1])))return false;
+  boxes.push(rect);return true;
+ };
+ const pins=[];
+ for(const d of objects.sort((a,b)=>rank(a)-rank(b))){
+  const {x,y}=map.latLngToContainerPoint(anchors[d.id]||latlon(d.xy));
+  if(x< -10||y< -10||x>mw+10||y>mh+10)continue;
+  const edge=d.kind==='end',radius=rank(d)<=2?(small?25:30):23;
+  if(!place(x,y,radius,radius,rank(d)<=1))continue;
+  pins.push({x,y,d,edge});
+ }
+ let html='';
+ for(const {x,y,d,edge} of pins){
+  const title=d.place,width=Math.round(title.length*(small?6.4:7.45))+(edge?22:15),height=edge?32:23;
+  let caption='';
+  if(rank(d)<3||zoom>=7.8){
+   const west=d.id==='start'||(d.id!=='end'&&route===0&&d.id!=='hamb');
+   for(const shift of (edge?[0,-31,28]:[0]))for(const left of [west,!west]){
+    if(caption)break;
+    if(place(x+(left?-1:1)*(width/2+19),y+shift,width,height)){
+     caption='<span style="margin-top:'+shift+'px" class="caption '+(left?'west ':'')+(edge?'flag':'')+'">'+title+'</span>';
+    }
+   }
+  }
+  const dot=edge?'<div class="end"></div>':d.kind==='stop'?'<div class="num '+(d.on?'':'swap')+'">'+mark(d)+'</div>':'<div class="num gate"><i>!</i></div>';
+  html+='<button style="left:'+x+'px;top:'+y+'px" class="'+(selected===d.id?'hot':'')+'" aria-label="'+d.title+'" title="'+d.title+' · '+tv(d)+'" data-pin="'+d.id+'">'+dot+caption+'</button>';
+ }
+ $('#realMarks').innerHTML=html;
+}
+// Keep the corridor even if the traveler removes breaks. Only request the chosen drive.
+function pointsForDrive(){
+ const checkpoints=[
+  {hamb:[76.002,40.5618],buc:[78.94,38.36],max:[80.877,36.948],rock:[80.985,34.924]},
+  {biden:[75.69126,39.66211],spr:[77.034,38.794],wawa:[77.513,38.132],kenly:[78.141,35.58]},
+  {graso:[76.196,38.965],nice:db.nice.xy,carmel:[77.473,37.927],kenly:[78.141,35.58]}
+ ][route];
+ const via=[starts[start]];
+ if(start&&route)via.push([74.04544,40.60625]);
+ if(!start)via.push([74.0111,40.7625]);
+ if(start&&!route)via.push([74.02139,40.72750]);
+ for(const d of itinerary()){
+  if(d.id==='del')via.push([75.519,39.689]);
+  if(d.kind==='stop'&&d.on)via.push(d.xy);
+  else if(checkpoints[d.id])via.push(checkpoints[d.id]);
+ }
+ via.push(end);
+ return via.map(([west,north])=>-west+','+north).join(';');
+}
+function alignChecks(points){
+ const result={};
+ for(const d of itinerary().filter(d=>d.kind==='gate')){
+  const [lat,lon]=latlon(d.xy);
+  let min=.085**2;
+  for(const point of points){
+   const diff=(point[0]-lat)**2+((point[1]-lon)*.8)**2;
+   if(diff<min){min=diff;result[d.id]=point}
+  }
+ }
+ return result;
+}
+function updateCredit(){
+ if(mode==='atlas')return;
+ const credit=mode==='aerial'?creditLink('https://www.usgs.gov/programs/national-geospatial-program/national-map','USDA, USGS The National Map')+' · '+creditLink('https://www.openstreetmap.org/copyright','© OSM'):osmCredit;
+ $('#credit').innerHTML=credit+' · '+creditLink('https://project-osrm.org/','OSRM')+' · '+creditLink('https://www.openstreetmap.org/fixthemap','Fix map');
+}
+function paintInk(){
+ if(!map||mode==='atlas')return;
+ const local=map.getZoom()>8,detail=preview&&preview.points;
+ const points=detail||(!local?line(route).map(latlon):[]);
+ if(prevGeometry!==points){routeInk.setLatLngs(points);shadow.setLatLngs(points);prevGeometry=points}
+ routeInk.setStyle({color:mode==='aerial'?'#07d9aa':'#00735c',weight:local?5:5.4,dashArray:detail?'':'9 5'});
+ shadow.setStyle({color:mode==='aerial'?'#0a282b':'#fff',weight:local?8:9});
+ other.clearLayers();
+ if(!local){
+  const alt={color:mode==='aerial'?'#f8eed4':'#42576d',opacity:.85,weight:3,dashArray:'6 6',interactive:false};
+  L.polyline(line(route===0?1:0).map(latlon),alt).addTo(other).bringToBack();
+  if(route)L.polyline((route===1?bay:corridor).map(latlon),alt).addTo(other).bringToBack();
+ }
+ $('#pathState').textContent=detail?'Road preview':preview?'Approx. route':'Tracing roads…';
+ $('#altKey').hidden=local;
+ $('#pathKey').hidden=local&&!detail;
+ $('#checkKey').hidden=local;
+ $('.legend').hidden=!!selected;
+}
+function applyPreview(value){
+ preview=value;anchors=value?.anchors||{};
+ paintInk();renderPins();
+}
+async function traceDrive(key){
+ if(key!==scene)return;
+ if(mode==='atlas'){scene='';return}
+ const delay=Math.max(0,retryAfter-Date.now());
+ if(delay){delivery=setTimeout(()=>traceDrive(key),delay);return}
+ retryAfter=Date.now()+1200;
+ const request=controller=new AbortController();
+ const limit=setTimeout(()=>request.abort(),16000);
+ try{
+  const response=await fetch('https://router.project-osrm.org/route/v1/driving/'+key+'?overview=full&geometries=geojson&steps=false&generate_hints=false',{signal:request.signal,credentials:'omit'});
+  if(!response.ok)throw Error('Routing unavailable');
+  const r=(await response.json()).routes?.[0];
+  if(!r||r.distance<1050000||r.distance>1600000||r.geometry.coordinates.length<100)throw Error('Route unavailable');
+  const points=r.geometry.coordinates.map(([lon,lat])=>[lat,lon]);
+  if(scene!==key)return;
+  const result={points,anchors:alignChecks(points)};
+  if(cache.size>=6)cache.delete(cache.keys().next().value);
+  cache.set(key,result);
+  applyPreview(result);
+ }catch(err){
+  if(scene===key&&request===controller)applyPreview({failed:true});
+ }finally{clearTimeout(limit);if(controller===request)controller=null}
+}
+function renderReal(){
+ $('#atlasBtn').setAttribute('aria-pressed',false);$('#roadBtn').setAttribute('aria-pressed',mode==='streets');
+ if(reframe)frameTrip();
+ const key=pointsForDrive();
+ if(scene!==key){
+  scene=key;clearTimeout(delivery);
+  if(controller)controller.abort();
+  applyPreview(cache.get(key)||null);
+  if(!preview)delivery=setTimeout(()=>traceDrive(key),280);
+ }else{paintInk();renderPins()}
+ updateCredit();
+}
+window.addEventListener('DOMContentLoaded',initMap);
+window.addEventListener('online',()=>{if(mode!=='atlas'&&preview?.failed){scene='';draw()}});
+
+
+function fit(){reframe=true;z=1;cx=77.76;cy=Y(36.84)}
 function draw(){
+ if(mode!=='atlas'){renderReal();return}
+ $('#altKey').hidden=$('#pathKey').hidden=$('#checkKey').hidden=$('.legend').hidden=false;
+ $('#pathState').textContent='Selected';
  let el=$('#canvas');w=el.clientWidth;h=el.clientHeight;
  unit=Math.min((w-113)/7.95,(h-136)/(Y(40.8)-Y(32.9)));scale=unit*z;
  origX=w/2+cx*scale;origY=h/2+cy*scale;
@@ -296,11 +582,17 @@ function popup(){
  $('#dismiss').onclick=()=>{selected=null;fit();draw();popup()};
 }
 function focusPoint(id){
- const d=itinerary().find(p=>p.id===id);if(!d)return;selected=id;z=Math.max(3,z);cx=d.xy[0];cy=Y(d.xy[1])-(h*.235)/(unit*z);popup();draw();if(matchMedia('(max-width:830px),(max-height:590px)').matches)$('#atlas').scrollIntoView({block:'center'});
+ const d=itinerary().find(p=>p.id===id);if(!d)return;selected=id;
+ if(mode!=='atlas'){popup();seePin(id);paintInk()}else{z=Math.max(3,z);cx=d.xy[0];cy=Y(d.xy[1])-(h*.235)/(unit*z);popup();draw()}if(!expanded&&matchMedia('(max-width:830px),(max-height:590px)').matches)$('#atlas').scrollIntoView({block:'center'});
 }
-function zoom(f,x=w/2,y=h/2){let nz=Math.min(10,Math.max(1,z*f));cx+=(w/2-x)*(1/scale-1/(unit*nz));cy+=(h/2-y)*(1/scale-1/(unit*nz));z=nz;if(z===1)fit();draw()}
+function zoom(f,x=w/2,y=h/2){
+ if(mode!=='atlas'){map.setZoom(map.getZoom()+(f>1?1:-1));return}
+ let nz=Math.min(10,Math.max(1,z*f));cx+=(w/2-x)*(1/scale-1/(unit*nz));cy+=(h/2-y)*(1/scale-1/(unit*nz));z=nz;if(z===1)fit();draw()}
 $('#plus').onclick=()=>zoom(1.55);$('#minus').onclick=()=>zoom(1/1.55);$('#fit').onclick=()=>{selected=null;fit();draw();popup()};
-$('#atlasBtn').onclick=()=>{street=false;draw()};$('#roadBtn').onclick=()=>{street=true;draw()};
+$('#atlasBtn').onclick=()=>chooseLayer('atlas');
+$('#roadBtn').onclick=()=>{if(mode==='streets'&&preview?.failed)scene='';chooseLayer('streets')};
+$('#airBtn').onclick=()=>chooseLayer('aerial');
+$('#expand').onclick=()=>fullMap(!expanded);
 const can=$('#canvas');let drag=null;
 can.onpointerdown=e=>{if(e.target.closest('button'))return;can.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
 can.onpointermove=e=>{if(!drag)return;cx=drag[2]+(e.clientX-drag[0])/scale;cy=drag[3]+(e.clientY-drag[1])/scale;draw()};
@@ -308,6 +600,6 @@ can.onlostpointercapture=can.onpointerup=can.onpointercancel=()=>drag=null;
 can.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();let rect=can.getBoundingClientRect();zoom(e.deltaY<0?1.14:.88,e.clientX-rect.left,e.clientY-rect.top)};
 can.ondblclick=e=>{if(e.target.closest('button'))return;zoom(1.6,e.offsetX,e.offsetY)};
 can.onkeydown=e=>{if(e.key==='+'||e.key==='=')zoom(1.4);if(e.key==='-')zoom(1/1.4);if(e.key.startsWith('Arrow')){e.preventDefault();cx+=({ArrowLeft:1,ArrowRight:-1}[e.key]||0)*60/scale;cy+=({ArrowUp:1,ArrowDown:-1}[e.key]||0)*60/scale;draw()}};
-window.addEventListener('resize',draw);fit();render();
+window.addEventListener('resize',resizeTrip);fit();render();
 </script>
 </body></html>
